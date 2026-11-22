@@ -59,9 +59,10 @@
 .hero-loadout { padding-block: 2rem 4.5rem; }
 .hero-loadout h2 { font-size: var(--step-2); margin-bottom: .85rem; }
 .stance-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin-bottom: 2rem; }
-.stance-link { display: grid; color: var(--parchment); background: var(--stone); border: 1px solid var(--seam); padding: .6rem .8rem; text-decoration: none; }
-.stance-link strong { font-family: var(--display); font-size: 1.2rem; }
-.stance-link span, .hero-language-note { color: var(--dust); }
+.stance-preview-list { padding: 0; list-style: none; }
+.stance-link, .stance-preview { display: grid; color: var(--parchment); background: var(--stone); border: 1px solid var(--seam); padding: .6rem .8rem; text-decoration: none; }
+.stance-link strong, .stance-preview strong { font-family: var(--display); font-size: 1.2rem; }
+.stance-link span, .stance-preview span, .hero-language-note { color: var(--dust); }
 .stance-link:hover, .stance-link[aria-current] { border-color: var(--accent); }
 .stance-link[aria-current] strong { color: var(--accent); }
 .hero-language-note { margin-bottom: .8rem; }
@@ -85,6 +86,7 @@
   .hero-banner .hero-portrait { width: 5.75rem; }
   .hero-banner h1 { font-size: clamp(1.8rem, 8vw, 2.6rem); overflow-wrap: anywhere; }
   .stance-list { gap: .35rem; }
+  .stance-preview-list { grid-template-columns: 1fr; }
   .stance-link { padding: .4rem; }
   .stance-link strong { font-size: 1rem; overflow-wrap: anywhere; }
   .stance-link span { font-size: .8rem; }

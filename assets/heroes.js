@@ -158,7 +158,14 @@
     profile.replaceChildren(profileHeader(hero));
     const content = element("div", "wrap hero-loadout");
     if (hero.upcoming) {
-      content.append(element("h2", "", t("К релизу", "Coming at release")));
+      const list = element("ul", "stance-list stance-preview-list");
+      for (const item of hero.stances) {
+        const entry = element("li", "stance-preview");
+        entry.append(element("strong", "", local(item.name)), element("span", "", local(item.weapon)));
+        list.append(entry);
+      }
+      content.append(element("p", "hero-language-note", t("К релизу", "Coming at release")),
+        element("h2", "", t("Стойки оружия", "Weapon styles")), list);
     } else {
       const stance = hero.stances.find(item => item.id === stanceId) || hero.stances[0];
       const tabs = element("nav", "stance-list");

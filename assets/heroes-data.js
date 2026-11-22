@@ -1,4 +1,5 @@
 /* Ability names and descriptions: Итог.xlsx, Способности, columns G and H. */
+/* Upcoming weapon styles: Итог.xlsx, Способности, columns B and D. */
 /* Talents: the in-game catalog in ArenaTalents.h. The Hunter roll follows the current ability. */
 window.ARENARCH_HEROES = [
   {
@@ -2452,7 +2453,39 @@ window.ARENARCH_HEROES = [
       "Цепи, кандалы и клетки.",
       "Chains, shackles and cages."
     ],
-    "upcoming": true
+    "upcoming": true,
+    "stances": [
+      {
+        "name": [
+          "Часовой",
+          "Sentinel"
+        ],
+        "weapon": [
+          "Булава + щит",
+          "Mace + shield"
+        ]
+      },
+      {
+        "name": [
+          "Вершитель",
+          "Arbiter"
+        ],
+        "weapon": [
+          "Два крюка на цепях",
+          "Two chain hooks"
+        ]
+      },
+      {
+        "name": [
+          "Привратник",
+          "Gatekeeper"
+        ],
+        "weapon": [
+          "Гарпун с цепью",
+          "Chained harpoon"
+        ]
+      }
+    ]
   },
   {
     "id": "djinn",
@@ -2470,7 +2503,39 @@ window.ARENARCH_HEROES = [
       "Эфир, иллюзии, буря и песок.",
       "Ether, illusions, storms and sand."
     ],
-    "upcoming": true
+    "upcoming": true,
+    "stances": [
+      {
+        "name": [
+          "Эмир",
+          "Emir"
+        ],
+        "weapon": [
+          "Щит + скимитар",
+          "Shield + scimitar"
+        ]
+      },
+      {
+        "name": [
+          "Ифрит",
+          "Ifrit"
+        ],
+        "weapon": [
+          "Лампа + кинжал",
+          "Lamp + dagger"
+        ]
+      },
+      {
+        "name": [
+          "Странник",
+          "Wanderer"
+        ],
+        "weapon": [
+          "Два скимитара",
+          "Two scimitars"
+        ]
+      }
+    ]
   },
   {
     "id": "engineer",
@@ -2488,7 +2553,39 @@ window.ARENARCH_HEROES = [
       "Турели, мины и бомбы.",
       "Turrets, mines and bombs."
     ],
-    "upcoming": true
+    "upcoming": true,
+    "stances": [
+      {
+        "name": [
+          "Бастион",
+          "Bastion"
+        ],
+        "weapon": [
+          "Щит + клешня",
+          "Shield + claw"
+        ]
+      },
+      {
+        "name": [
+          "Штурман",
+          "Navigator"
+        ],
+        "weapon": [
+          "Бластер + гаечный ключ",
+          "Blaster + wrench"
+        ]
+      },
+      {
+        "name": [
+          "Сапёр",
+          "Sapper"
+        ],
+        "weapon": [
+          "Мина + сапёрная лопатка",
+          "Mine + entrenching shovel"
+        ]
+      }
+    ]
   },
   {
     "id": "alchemist",
@@ -2506,6 +2603,38 @@ window.ARENARCH_HEROES = [
       "Мутации, кислота, ртуть и коконы.",
       "Mutations, acid, quicksilver and cocoons."
     ],
-    "upcoming": true
+    "upcoming": true,
+    "stances": [
+      {
+        "name": [
+          "Гомункул",
+          "Homunculus"
+        ],
+        "weapon": [
+          "Реторта + кинжал",
+          "Retort + dagger"
+        ]
+      },
+      {
+        "name": [
+          "Реактив",
+          "Reagent"
+        ],
+        "weapon": [
+          "Реторта + одноручный меч",
+          "Retort + one-handed sword"
+        ]
+      },
+      {
+        "name": [
+          "Морок",
+          "Phantasm"
+        ],
+        "weapon": [
+          "Кадило + кинжал",
+          "Censer + dagger"
+        ]
+      }
+    ]
   }
 ];
