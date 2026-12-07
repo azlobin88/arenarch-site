@@ -11,7 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Cormorant+SC:wght@600;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261030">
+<link rel="stylesheet" href="assets/style.css?v=20261207">
+<script src="assets/home-gameplay.js" defer></script>
 </head>
 <body>
 
@@ -32,16 +33,30 @@
 
 <main>
   <div class="hero">
-    <div class="wrap">
-      <img class="emblem" src="assets/img/logo-emblem.png" alt="ARENARCH emblem: a crown over the letter A">
-      <h1>ARENARCH</h1>
-      <p class="tag">The fight is all there is.</p>
-      <p class="lead">A free, fast team arena game for fans of classic MMO PvP who hate the grind. 1v1 duels and 3v3 team fights with respawns and no healers, everyone equal from minute one. Pick a class and a weapon, save your trump cards and outplay the enemy team.</p>
-      <div class="actions">
-        <a class="btn" href="survey.html">Take the survey</a>
-        <span class="btn ghost" aria-disabled="true">Steam <span class="soon">coming soon</span></span>
-        <a class="btn ghost" href="https://discord.gg/h4DpEvx2fJ" target="_blank" rel="noopener">Discord</a>
-        <a class="btn ghost" href="https://t.me/arenarch" target="_blank" rel="noopener">Telegram</a>
+    <div class="wrap hero-layout">
+      <div class="hero-intro">
+        <img class="emblem" src="assets/img/logo-emblem.png" alt="ARENARCH emblem: a crown over the letter A">
+        <h1>ARENARCH</h1>
+        <p class="tag">The fight is all there is.</p>
+      </div>
+      <figure class="hero-gameplay">
+        <figcaption id="gameplay-title">3v3 Arena Gameplay <span>0:50</span></figcaption>
+        <div class="gameplay-player">
+          <video aria-labelledby="gameplay-title" controls playsinline preload="none" width="720" height="1280" poster="assets/video/arena-3v3.jpg">
+            <source src="assets/video/arena-3v3.mp4" type="video/mp4">
+            <a href="assets/video/arena-3v3.mp4">Watch the 3v3 gameplay video</a>
+          </video>
+          <button class="gameplay-play" type="button" aria-label="Play the 3v3 gameplay video" hidden><span aria-hidden="true"></span></button>
+        </div>
+      </figure>
+      <div class="hero-details">
+        <p class="lead">A free, fast team arena game for fans of classic MMO PvP who hate the grind. 1v1 duels and 3v3 team fights with respawns and no healers, everyone equal from minute one. Pick a class and a weapon, save your trump cards and outplay the enemy team.</p>
+        <div class="actions">
+          <a class="btn" href="survey.html">Take the survey</a>
+          <span class="btn ghost" aria-disabled="true">Steam <span class="soon">coming soon</span></span>
+          <a class="btn ghost" href="https://discord.gg/h4DpEvx2fJ" target="_blank" rel="noopener">Discord</a>
+          <a class="btn ghost" href="https://t.me/arenarch" target="_blank" rel="noopener">Telegram</a>
+        </div>
       </div>
     </div>
   </div>

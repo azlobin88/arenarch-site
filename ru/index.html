@@ -11,7 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Cormorant+SC:wght@600;700&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=20261030">
+<link rel="stylesheet" href="../assets/style.css?v=20261207">
+<script src="../assets/home-gameplay.js" defer></script>
 </head>
 <body>
 
@@ -33,16 +34,30 @@
 
 <main>
   <div class="hero">
-    <div class="wrap">
-      <img class="emblem" src="../assets/img/logo-emblem.png" alt="Эмблема ARENARCH: корона над буквой A">
-      <h1>ARENARCH</h1>
-      <p class="tag">Здесь есть только бой.</p>
-      <p class="lead">Бесплатная быстрая командная арена для тех, кто любит PvP в классических MMO, но не любит гринд. Дуэли 1х1 и командные бои 3х3 без лекарей, с возрождениями: все равны с первой минуты. Выбери класс и оружие, береги козыри и переиграй вражескую команду.</p>
-      <div class="actions">
-        <a class="btn" href="survey.html">Пройти опрос</a>
-        <span class="btn ghost" aria-disabled="true">Steam <span class="soon">скоро</span></span>
-        <a class="btn ghost" href="https://discord.gg/h4DpEvx2fJ" target="_blank" rel="noopener">Discord</a>
-        <a class="btn ghost" href="https://t.me/arenarch_ru" target="_blank" rel="noopener">Telegram</a>
+    <div class="wrap hero-layout">
+      <div class="hero-intro">
+        <img class="emblem" src="../assets/img/logo-emblem.png" alt="Эмблема ARENARCH: корона над буквой A">
+        <h1>ARENARCH</h1>
+        <p class="tag">Здесь есть только бой.</p>
+      </div>
+      <figure class="hero-gameplay">
+        <figcaption id="gameplay-title">Бой на арене 3×3 <span>0:50</span></figcaption>
+        <div class="gameplay-player">
+          <video aria-labelledby="gameplay-title" controls playsinline preload="none" width="720" height="1280" poster="../assets/video/arena-3v3.jpg">
+            <source src="../assets/video/arena-3v3.mp4" type="video/mp4">
+            <a href="../assets/video/arena-3v3.mp4">Смотреть запись боя 3×3</a>
+          </video>
+          <button class="gameplay-play" type="button" aria-label="Смотреть запись боя 3×3" hidden><span aria-hidden="true"></span></button>
+        </div>
+      </figure>
+      <div class="hero-details">
+        <p class="lead">Бесплатная быстрая командная арена для тех, кто любит PvP в классических MMO, но не любит гринд. Дуэли 1х1 и командные бои 3х3 без лекарей, с возрождениями: все равны с первой минуты. Выбери класс и оружие, береги козыри и переиграй вражескую команду.</p>
+        <div class="actions">
+          <a class="btn" href="survey.html">Пройти опрос</a>
+          <span class="btn ghost" aria-disabled="true">Steam <span class="soon">скоро</span></span>
+          <a class="btn ghost" href="https://discord.gg/h4DpEvx2fJ" target="_blank" rel="noopener">Discord</a>
+          <a class="btn ghost" href="https://t.me/arenarch_ru" target="_blank" rel="noopener">Telegram</a>
+        </div>
       </div>
     </div>
   </div>

@@ -80,7 +80,76 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(180deg, color-mix(in srgb, var(--night) 35%, transparent) 0%, color-mix(in srgb, var(--night) 70%, transparent) 55%, var(--night) 100%);
 }
-.hero .wrap { padding-block: clamp(56px, 10vw, 120px) 56px; display: grid; gap: 22px; justify-items: start; }
+.hero-layout {
+  display: grid;
+  grid-template: "intro gameplay" 1fr "details gameplay" 1fr / minmax(0, 1fr) clamp(230px, 28vw, 310px);
+  align-items: start;
+  gap: 22px clamp(32px, 7vw, 96px);
+  padding-block: clamp(28px, 5vw, 58px);
+}
+.hero-intro, .hero-details { display: grid; justify-items: start; gap: 18px; }
+.hero-intro { grid-area: intro; align-self: end; }
+.hero-details { grid-area: details; }
+.hero-gameplay {
+  grid-area: gameplay;
+  align-self: center;
+  width: 100%;
+  margin: 0;
+  border: 1px solid color-mix(in srgb, var(--gold) 48%, var(--seam));
+  border-radius: 4px;
+  background: var(--night);
+  box-shadow: 0 16px 38px #0008;
+}
+.hero-gameplay figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 13px;
+  border-bottom: 1px solid var(--seam);
+  color: var(--gold);
+  font-weight: 700;
+}
+.hero-gameplay figcaption span { color: var(--dust); font-weight: 400; font-variant-numeric: tabular-nums; }
+.gameplay-player { position: relative; }
+.hero-gameplay video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  border-radius: 0 0 3px 3px;
+  background: #0c0908;
+}
+.gameplay-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 0 0 3px 3px;
+  background: transparent;
+  color: var(--gem);
+  cursor: pointer;
+}
+.gameplay-play[hidden] { display: none; }
+.gameplay-play span {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: #15100de8;
+  box-shadow: 0 4px 20px #0009;
+}
+.gameplay-play span::after {
+  content: "";
+  margin-left: 4px;
+  border-block: 9px solid transparent;
+  border-left: 15px solid currentColor;
+}
+.gameplay-play:hover { color: var(--parchment); }
 .emblem { width: clamp(84px, 12vw, 120px); filter: drop-shadow(0 4px 18px color-mix(in srgb, var(--gold) 45%, transparent)); }
 .hero h1 { font-size: var(--step-4); letter-spacing: 0.14em; text-shadow: 0 3px 24px var(--night); }
 .hero .tag { font-family: var(--display); font-size: var(--step-2); color: var(--parchment); max-width: 24ch; text-shadow: 0 2px 16px var(--night); }
@@ -194,6 +263,12 @@ footer a { color: var(--dust); }
 @media (max-width: 900px) {
   .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .promise .features { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .hero-layout { grid-template: "intro" "gameplay" "details" / minmax(0, 1fr); gap: 18px; padding-block: 22px 30px; }
+  .hero-intro { gap: 8px; }
+  .hero-intro .emblem { display: none; }
+  .hero-gameplay { width: min(100%, 256px); justify-self: center; }
 }
 @media (max-width: 560px) {
   .features { grid-template-columns: 1fr; }
