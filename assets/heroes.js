@@ -20,6 +20,7 @@
   function portrait(hero) {
     const picture = element("img", "hero-portrait");
     picture.src = img + hero.portrait;
+    picture.dataset.hero = hero.id;
     picture.alt = "";
     picture.decoding = "async";
     return picture;
@@ -29,7 +30,10 @@
     const link = element("a", "hero-card");
     link.href = "#" + hero.id;
     link.style.setProperty("--accent", hero.color);
-    if (hero.backdrop) link.style.setProperty("--scene", 'url("' + img + "backdrop-" + hero.backdrop + '.jpg")');
+    if (hero.upcoming) {
+      const landscape = hero.portrait === "portrait-titan.png" ? "titan" : "colosseum";
+      link.style.setProperty("--scene", 'url("' + img + "backdrop-" + landscape + '.jpg")');
+    }
     const picture = portrait(hero);
     picture.loading = "lazy";
     const title = element("div", "hero-card-title");
@@ -47,6 +51,17 @@
     passive: ["Пассивная", "Passive"], trump: ["Козырь", "Trump card"],
     spender: ["Трата ресурса", "Resource spender"], interrupt: ["Прерывание", "Interrupt"]
   };
+
+  function icon(ability) {
+    const picture = element("img", "spell-icon");
+    if (ability.icon) picture.src = img + "skills/" + ability.icon + ".webp";
+    else if (ability.name === "Огненный щит") picture.src = img + "fire-shield.svg";
+    else picture.src = img + "logo-emblem.png";
+    picture.alt = "";
+    picture.decoding = "async";
+    picture.width = picture.height = 44;
+    return picture;
+  }
 
   function media(ability, name) {
     if (ability.video) {
@@ -67,6 +82,7 @@
 
   function abilities(hero, stance) {
     const panel = element("div", "hero-abilities");
+    panel.style.setProperty("--hero", 'url("' + img + hero.portrait + '")');
     const list = element("div", "ability-list");
     const detail = element("div", "ability-detail");
     detail.setAttribute("aria-live", "polite");
@@ -78,7 +94,7 @@
       button.setAttribute("aria-pressed", "false");
       const label = element("span", "", name);
       if (!translated) label.lang = "ru";
-      button.append(label, element("small", "", local(kinds[ability.kind])));
+      button.append(icon(ability), label, element("small", "", local(kinds[ability.kind])));
       return { ability, button, name, text, translated };
     });
 
@@ -87,7 +103,7 @@
       const title = element("h3", "", option.name);
       const description = element("p", "", option.text);
       if (!option.translated) title.lang = description.lang = "ru";
-      detail.replaceChildren(element("span", "eyebrow", local(kinds[option.ability.kind])),
+      detail.replaceChildren(icon(option.ability), element("span", "eyebrow", local(kinds[option.ability.kind])),
         title, description, media(option.ability, option.name));
     }
 
@@ -95,7 +111,7 @@
       list.append(option.button);
       option.button.addEventListener("click", () => {
         show(option);
-        if (window.matchMedia("(max-width: 550px)").matches) detail.scrollIntoView({ block: "start" });
+        if (window.matchMedia("(max-width: 650px)").matches) detail.scrollIntoView({ block: "start" });
       });
     }
     panel.append(list, detail);
@@ -125,7 +141,7 @@
   }
 
   function profileHeader(hero) {
-    const banner = element("div", "hero-banner");
+    const banner = element("div", hero.upcoming ? "hero-banner preview" : "hero-banner");
     if (hero.backdrop) banner.style.setProperty("--scene", 'url("' + img + "backdrop-" + hero.backdrop + '.jpg")');
     const frame = element("div", "wrap hero-banner-inner");
     const info = element("div", "hero-banner-copy");
@@ -149,7 +165,10 @@
     if (!hero) {
       profile.replaceChildren();
       document.title = t("Герои", "Heroes") + " — ARENARCH";
-      if (renderedHero) catalog.querySelector("h1").focus();
+      if (renderedHero) {
+        catalog.querySelector("h1").focus({preventScroll:true});
+        window.scrollTo({top:0, behavior:"instant"});
+      }
       renderedHero = undefined;
       return;
     }
@@ -189,7 +208,8 @@
     }
     profile.append(content);
     document.title = local(hero.name) + " — ARENARCH";
-    profile.querySelector("h1").focus();
+    profile.querySelector("h1").focus({preventScroll:true});
+    window.scrollTo({top:0, behavior:"instant"});
     renderedHero = hero;
   }
 

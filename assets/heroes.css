@@ -1,109 +1,128 @@
-.hero-directory [hidden] { display: none !important; }
 .directory-header {
-  padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(2rem, 5vw, 4rem);
-  background: linear-gradient(180deg, #15100d65, var(--night)), url("img/backdrop-colosseum.jpg") center 36% / cover;
-  border-bottom: 1px solid var(--seam);
-  text-align: center;
+  padding:clamp(48px,5vw,82px) 0 clamp(28px,3vw,54px);
+  text-align:center;
+  background:linear-gradient(180deg,#0a0c11ad,var(--night)),url(img/backdrop-colosseum.jpg) center 36%/cover;
 }
-.directory-header h1, .hero-banner h1 { font-size: var(--step-4); }
-.directory-header p { color: var(--dust); margin-top: .8rem; }
-.directory-roster { padding-block: 1.75rem 4.5rem; }
-.hero-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.directory-header h1,.hero-banner h1 {font-size:var(--step-4);outline:none}
+.directory-header p {color:#ebdfcd;margin-top:1rem;text-wrap:balance}
+.directory-roster {padding-block:12px 80px}
+.hero-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.3vw,24px)}
 .hero-card {
-  position: relative;
-  isolation: isolate;
-  min-height: 14rem;
-  display: flex;
-  align-items: end;
-  overflow: hidden;
-  text-decoration: none;
-  color: var(--parchment);
-  border: 1px solid var(--seam);
-  border-bottom: 3px solid var(--accent);
-  background: var(--stone) var(--scene, none) center / cover;
-  transition: border-color .2s, box-shadow .2s;
+  position:relative;isolation:isolate;width:100%;aspect-ratio:.86;display:flex;align-items:end;overflow:hidden;
+  text-decoration:none;border:1px solid #5d5145;border-bottom:3px solid var(--accent);
+  background:var(--stone) var(--scene,none) center/cover;transition:border-color .25s,box-shadow .3s;
 }
-.hero-card:hover, .hero-card:focus-visible {
-  border-color: var(--accent);
-  box-shadow: 0 0 22px color-mix(in srgb, var(--accent), transparent 80%);
+.hero-card:hover,.hero-card:focus-visible {border-color:var(--accent);box-shadow:0 0 24px color-mix(in srgb,var(--accent),transparent 82%)}
+.hero-card .hero-portrait,.hero-banner:not(.preview) .hero-portrait {
+  position:absolute;z-index:-1;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:50% 20%;transition:transform .55s;
 }
-.hero-card .hero-portrait {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 30%;
-  transition: transform .2s;
-}
-.hero-card:hover .hero-portrait { transform: scale(1.04); }
-.hero-card-title { width: 100%; padding: 2.8rem .95rem .7rem; background: linear-gradient(transparent, #15100df5 55%); display: grid; }
-.hero-card-title span { font-size: .82rem; color: var(--dust); }
-.hero-card-title strong { color: var(--parchment); font: 700 clamp(1.12rem, 2.1vw, 1.55rem) var(--display); }
-.directory-roster h2 { font-size: var(--step-2); margin: 2.4rem 0 1rem; }
-.hero-upcoming .hero-card { min-height: 9rem; }
-.hero-upcoming .hero-portrait { opacity: .7; }
+.hero-card .hero-portrait[data-hero=warrior] {object-position:79% top}
+.hero-card .hero-portrait[data-hero=mage] {object-position:37% center}
+.hero-card .hero-portrait[data-hero=necromancer] {object-position:99% top}
+.hero-card:hover .hero-portrait {transform:scale(1.05)}
+.hero-card-title {width:100%;padding:26% 7% 7%;background:linear-gradient(transparent,#070911d6 60%,#08090d);display:grid;gap:4px}
+.hero-card-title span {font-size:.67rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+.hero-card-title strong {color:#fff7e7;font:700 clamp(1.35rem,2.1vw,2.15rem)/1.08 var(--display)}
+.directory-roster h2 {font-size:var(--step-2);margin:2.4rem 0 1.25rem}
+.hero-upcoming .hero-card {aspect-ratio:1.55}
+.hero-upcoming .hero-portrait {opacity:.76;object-position:center 25%}
 
-.hero-banner {
-  border-bottom: 1px solid var(--seam);
-  background: linear-gradient(90deg, var(--night), #15100d90), var(--scene, none) center / cover;
+.hero-banner {position:relative;isolation:isolate;border-bottom:1px solid var(--seam);background:linear-gradient(90deg,var(--night),#10131dc9),var(--scene,none) center/cover}
+.hero-banner:not(.preview) .hero-portrait {width:57%;margin-left:auto;mask-image:linear-gradient(90deg,transparent 0%,black 42%)}
+.hero-banner:not(.preview) [data-hero=warrior] {width:77%;object-position:72% 15%}
+.hero-banner:not(.preview) [data-hero=mage] {mask-image:linear-gradient(90deg,transparent 0%,black 28%);object-position:center 40%}
+.hero-banner:not(.preview) [data-hero=necromancer] {object-position:center 12%;width:67%}
+.hero-banner:not(.preview)::after {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#090b10ab 35%,transparent 66%),linear-gradient(0deg,#0b0d12aa,transparent 46%)}
+.hero-banner-inner {display:flex;justify-content:space-between;align-items:center;min-height:clamp(345px,31vw,540px);padding-block:36px}
+.hero-banner-copy {display:grid;justify-items:start;gap:14px;width:min(51%,620px);text-shadow:0 1px 6px #000b}
+.hero-banner-copy h1 {color:#fff0d4;font-size:clamp(2.4rem,5.1vw,5.3rem)}
+.hero-banner-copy .eyebrow {color:var(--accent)}
+.hero-banner-copy p:last-child {max-width:48ch;color:#efe9dd}
+.preview .hero-portrait {width:clamp(100px,21vw,288px);object-fit:cover;border:1px solid #856540;border-radius:50%;margin-right:12%}
+.hero-back {margin-bottom:16px;text-decoration:none;font:700 .76rem/1.35 var(--body);text-transform:uppercase;letter-spacing:.12em}
+.hero-loadout {padding-block:40px 80px}
+.hero-loadout h2 {font-size:clamp(1.78rem,2.7vw,2.55rem);margin-bottom:20px}
+.stance-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:42px}
+.stance-preview-list {padding:0;list-style:none}
+.stance-link,.stance-preview {display:grid;color:var(--parchment);background:linear-gradient(110deg,#1d1e26,#13151c);border:1px solid var(--seam);padding:16px 21px;text-decoration:none}
+.stance-link strong,.stance-preview strong {font:700 1.5rem/1.25 var(--display)}
+.stance-link span,.stance-preview span,.hero-language-note {color:var(--dust);font-size:.9rem}
+.stance-link:hover,.stance-link[aria-current] {border-color:var(--accent)}
+.stance-link[aria-current],.ability-choice[aria-pressed=true] {background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 18%,#15171a),#14161d)}
+.stance-link[aria-current] strong,.ability-choice[aria-pressed=true] span {color:var(--accent)}
+.hero-language-note {margin-bottom:1rem}
+.hero-abilities {display:grid;grid-template-columns:minmax(16rem,1fr) minmax(0,1.9fr);gap:clamp(16px,2.25vw,36px);align-items:start}
+.ability-list {display:grid;gap:6px}
+.ability-choice,.ability-detail {
+  display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:15px;
+  background:var(--stone);border:1px solid var(--seam);overflow-wrap:anywhere;line-height:1.35;
 }
-.hero-banner-inner { display: grid; grid-template-columns: 1fr minmax(11rem, 29%); gap: 1.5rem; align-items: center; min-height: 19rem; padding-block: 1.75rem; }
-.hero-banner-copy { display: grid; justify-items: start; gap: .65rem; max-width: 38rem; }
-.hero-banner-copy h1 { color: var(--accent); }
-.hero-banner-copy .eyebrow { color: var(--dust); }
-.hero-banner-copy p:last-child { max-width: 47ch; }
-.hero-banner .hero-portrait { width: min(100%, 18rem); justify-self: center; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--seam); border-bottom: 3px solid var(--accent); }
-.hero-back { margin-bottom: .5rem; text-decoration: none; }
-.hero-loadout { padding-block: 2rem 4.5rem; }
-.hero-loadout h2 { font-size: var(--step-2); margin-bottom: .85rem; }
-.stance-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin-bottom: 2rem; }
-.stance-preview-list { padding: 0; list-style: none; }
-.stance-link, .stance-preview { display: grid; color: var(--parchment); background: var(--stone); border: 1px solid var(--seam); padding: .6rem .8rem; text-decoration: none; }
-.stance-link strong, .stance-preview strong { font-family: var(--display); font-size: 1.2rem; }
-.stance-link span, .stance-preview span, .hero-language-note { color: var(--dust); }
-.stance-link:hover, .stance-link[aria-current] { border-color: var(--accent); }
-.stance-link[aria-current] strong { color: var(--accent); }
-.hero-language-note { margin-bottom: .8rem; }
-.hero-abilities { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr); gap: 1rem; align-items: start; }
-.ability-list { display: grid; gap: .25rem; }
-.ability-choice { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; text-align: left; padding: .5rem .75rem; font: inherit; color: var(--parchment); background: var(--stone); border: 1px solid var(--seam); cursor: pointer; }
-.ability-choice small { color: var(--dust); font-size: .75rem; }
-.ability-choice:hover, .ability-choice[aria-pressed="true"] { border-color: var(--accent); }
-.ability-choice[aria-pressed="true"] > span { color: var(--accent); }
-.ability-detail { background: var(--stone); border: 1px solid var(--seam); padding: clamp(1rem, 3vw, 1.5rem); display: grid; gap: .55rem; min-width: 0; overflow-wrap: anywhere; }
-.ability-detail h3 { font-size: var(--step-2); }
-.hero-video { width: 100%; aspect-ratio: 16 / 9; background: #100d0b; border: 1px solid var(--seam); margin-top: .45rem; }
-.hero-video-empty { display: grid; place-content: center; justify-items: center; color: var(--dust); gap: .3rem; }
-.hero-video-mark { display: grid; place-items: center; border: 1px solid var(--seam); border-radius: 50%; width: 2.75rem; height: 2.75rem; font-size: 1.4rem; color: var(--gold); }
-@media (max-width: 760px) {
-  .hero-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero-card { min-height: 12rem; }
+.ability-choice {text-align:left;padding:9px 14px 9px 10px;font-weight:600;align-items:center}
+.spell-icon {grid-row:1/3;align-self:center;object-fit:cover;border:1px solid #84623e}
+.ability-choice small {color:var(--dust);font-weight:400;font-size:.73rem}
+.ability-choice:hover,.ability-choice[aria-pressed=true] {border-color:var(--accent)}
+.ability-detail {padding:clamp(18px,2.1vw,32px);border-top-color:var(--accent);scroll-margin-top:16px;background:linear-gradient(140deg,#1e202b,#14161d)}
+.ability-detail .spell-icon {width:72px;height:72px;border-color:var(--accent);box-shadow:0 0 0 3px #0f1117,0 0 0 4px #484442}
+.ability-detail .eyebrow {align-self:end;color:var(--accent);margin-bottom:6px}
+.ability-detail p,.hero-video {grid-column:1/-1;margin-top:1.25rem;line-height:1.65}
+.hero-video {width:100%;aspect-ratio:16/9;background:#08090a;border:1px solid var(--seam)}
+.hero-video-empty {display:grid;place-content:center;justify-items:center;color:#e8ddce;gap:10px;background:linear-gradient(#05060ac2,#090b10e8),var(--hero) center 24%/cover}
+.hero-video-mark {display:grid;place-items:center;border:1px solid #e8c38991;border-radius:50%;width:54px;height:54px;font-size:1.4rem;color:var(--gold)}
+.hero-talents {margin-top:44px;padding-top:36px;border-top:1px solid var(--seam)}
+.talent-row+.talent-row {margin-top:30px}
+.talent-row h3 {color:var(--dust);font-size:var(--step-1);margin-bottom:.8rem}
+.talent-options {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.talent-option {display:flex;flex-direction:column;gap:12px;background:var(--stone);border:1px solid var(--seam);border-top-color:var(--accent);padding:21px;overflow-wrap:anywhere;font-size:.95rem}
+.talent-option h4 {margin:0;font:700 var(--step-1)/1.15 var(--display);color:var(--accent)}
+.talent-cost {margin-top:auto;font-size:var(--step--1);color:var(--dust);padding-top:10px;border-top:1px solid var(--seam)}
+@media(min-width:651px) and (min-height:565px) {
+  .ability-detail {position:sticky;top:calc(var(--bar) + 16px)}
+  .hero-video-empty {max-height:46vh}
 }
-@media (max-width: 550px) {
-  .hero-banner-inner { grid-template-columns: 1fr auto; min-height: 0; gap: .65rem; }
-  .hero-banner .hero-portrait { width: 5.75rem; }
-  .hero-banner h1 { font-size: clamp(1.8rem, 8vw, 2.6rem); overflow-wrap: anywhere; }
-  .stance-list { gap: .35rem; }
-  .stance-preview-list { grid-template-columns: 1fr; }
-  .stance-link { padding: .4rem; }
-  .stance-link strong { font-size: 1rem; overflow-wrap: anywhere; }
-  .stance-link span { font-size: .8rem; }
-  .hero-abilities { grid-template-columns: 1fr; }
-  .ability-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ability-choice { display: grid; padding: .35rem .5rem; gap: 0; }
-  .ability-detail { order: -1; scroll-margin-top: 8rem; }
+@media(max-width:980px){
+  .stance-link,.stance-preview {padding:12px 14px}
+  .hero-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-card {aspect-ratio:1.15}
+  .hero-card-title strong {font-size:clamp(1.3rem,3.8vw,2.2rem)}
+  .talent-option {padding:14px}
 }
-@media (prefers-reduced-motion: reduce) { .hero-card, .hero-card .hero-portrait { transition: none; } }
-
-.hero-talents { margin-top: 2.75rem; padding-top: 1.65rem; border-top: 1px solid var(--seam); }
-.talent-row + .talent-row { margin-top: 1.5rem; }
-.talent-row h3 { color: var(--dust); font-size: var(--step-1); margin-bottom: .55rem; }
-.talent-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; list-style: none; margin: 0; padding: 0; }
-.talent-option { display: grid; align-content: start; gap: .35rem; background: var(--stone); border: 1px solid var(--seam); border-top-color: var(--accent); padding: .85rem; min-width: 0; overflow-wrap: anywhere; }
-.talent-option h4 { margin: 0; font: 700 var(--step-1) var(--display); color: var(--accent); }
-.talent-cost { font-size: var(--step--1); color: var(--dust); padding-top: .4rem; border-top: 1px solid var(--seam); }
-@media (max-width: 650px) {
-  .talent-options { grid-template-columns: 1fr; }
+@media(max-width:780px){
+  .hero-abilities {grid-template-columns:minmax(13rem,1fr) minmax(0,1.65fr)}
+  .talent-options {grid-template-columns:1fr}
+  .hero-banner-copy h1 {font-size:2.25rem}
+  .ability-choice {font-size:.85rem;gap:2px 9px;padding:8px}
+  .ability-choice .spell-icon {width:36px;height:36px}
+}
+@media(max-width:650px){
+  .hero-card {aspect-ratio:.79}
+  .hero-card-title strong {font-size:clamp(1rem,4.52vw,1.75rem)}
+  .hero-card-title span {font-size:.56rem}
+  .hero-upcoming .hero-card {aspect-ratio:1}
+  .hero-banner:not(.preview) .hero-portrait {width:100%;height:clamp(300px,80vw,400px);mask-image:linear-gradient(black 43%,transparent 98%)}
+  .hero-banner:not(.preview) [data-hero=warrior] {object-position:82% top}
+  .hero-banner:not(.preview) [data-hero=necromancer] {object-position:99% 12%}
+  .hero-banner:not(.preview)::after {background:linear-gradient(180deg,#080911aa,transparent 18%,transparent 42%,#0b0d12e8 82%)}
+  .hero-banner-inner {position:relative;padding-block:clamp(210px,57vw,300px) 26px}
+  .hero-banner-copy {gap:8px;width:100%}
+  .hero-banner-copy h1 {font-size:clamp(2.18rem,8.5vw,3rem)}
+  .hero-banner-copy p:last-child {font-size:.92rem}
+  .hero-back {position:absolute;top:18px;left:0;padding:9px 12px;border:1px solid #b88d55aa;background:#0b0d12af;font-size:.64rem}
+  .preview .hero-portrait {position:absolute;top:52px;right:0;width:130px;margin:0}
+  .preview .hero-banner-inner {padding-top:175px}
+  .stance-list {gap:6px;margin-bottom:30px}
+  .stance-link {padding:8px 5px;text-align:center;align-content:start;gap:5px}
+  .stance-link strong {font-size:clamp(.97rem,3.7vw,1.2rem);overflow-wrap:anywhere}
+  .stance-link span {font-size:.72rem;line-height:1.4;overflow-wrap:anywhere}
+  .stance-preview-list {grid-template-columns:1fr}
+  .hero-abilities {grid-template-columns:1fr}
+  .ability-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ability-detail {order:-1}
+  .ability-detail .spell-icon {width:52px;height:52px}
+  .ability-detail .eyebrow {font-size:.62rem}
+  .ability-detail h3 {font-size:1.55rem}
+  .ability-choice {font-size:.76rem;gap:4px 8px;grid-template-columns:minmax(0,1fr);align-content:start}
+  .ability-choice small {font-size:.65rem}
+  .ability-choice .spell-icon {grid-row:auto}
+  .hero-loadout {padding-block:28px 55px}
 }

@@ -8,17 +8,17 @@
 <link rel="alternate" hreflang="en" href="../tournaments.html">
 <link rel="alternate" hreflang="ru" href="tournaments.html">
 <link rel="icon" href="../assets/img/logo-emblem.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Cormorant+SC:wght@600;700&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=20261030">
-<link rel="stylesheet" href="../assets/tournaments.css">
+<link rel="stylesheet" href="../assets/style.css?v=261216a">
+<link rel="stylesheet" href="../assets/tournaments.css?v=261216a">
+<meta name="theme-color" content="#0a0c11">
+<script src="../assets/navigation.js?v=261216a" defer></script>
 </head>
 <body>
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="index.html"><img src="../assets/img/logo-emblem.png" alt="">ARENARCH</a>
-    <nav class="nav" aria-label="Разделы">
+    <button type="button" class="toggle-nav" hidden aria-controls="primary" aria-expanded="false" aria-label="Меню"><i></i></button>
+    <nav id="primary" class="nav" aria-label="Разделы">
       <a href="index.html">Об игре</a>
       <a href="heroes.html">Герои</a>
       <a href="tournaments.html" aria-current="page">Турниры</a>
@@ -26,13 +26,15 @@
       <a href="book.html">Книга</a>
       <a href="survey.html">Опрос</a>
       <a href="index.html#discord">Сообщество</a>
-      <a class="lang" href="../tournaments.html" hreflang="en" lang="en">EN</a>
+      <a class="lang" href="../tournaments.html" hreflang="en" lang="en"><svg aria-hidden="true" class="i i-globe" viewBox="0 0 48 48"><use href="../assets/symbols.svg#globe"/></svg>EN</a>
     </nav>
+    <a class="guild" aria-label="Discord" href="https://discord.gg/h4DpEvx2fJ" target="_blank" rel="noopener"><svg aria-hidden="true" class="i i-discord" viewBox="0 0 48 48"><use href="../assets/symbols.svg#discord"/></svg>Discord</a>
   </div>
 </header>
 <main class="tournament-page">
   <div class="tournament-banner">
     <div class="wrap">
+      <svg aria-hidden="true" class="i i-cup" viewBox="0 0 48 48"><use href="../assets/symbols.svg#cup"/></svg>
       <h1>Турниры</h1>
     </div>
   </div>
@@ -49,7 +51,10 @@
       <p>Две команды по три игрока сражаются на арене.</p>
     </section>
     </div>
-    <p class="tournament-status">Здесь будут анонсы турниров.</p>
+    <div class="tournament-status">
+      <p>Анонсы турниров появятся здесь. Следи за новостями в Discord.</p>
+      <a class="btn ghost" href="https://discord.gg/h4DpEvx2fJ" target="_blank" rel="noopener"><svg aria-hidden="true" class="i i-discord" viewBox="0 0 48 48"><use href="../assets/symbols.svg#discord"/></svg>Войти в Discord</a>
+    </div>
   </div>
 </main>
 <footer>

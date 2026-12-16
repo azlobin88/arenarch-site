@@ -7,19 +7,30 @@
 <meta name="description" content="ARENARCH — быстрая командная арена для тех, кто любит PvP в классических MMO, но не любит гринд. Дуэли 1х1 и командные бои 3х3 без лекарей, все равны с первой минуты.">
 <link rel="alternate" hreflang="en" href="../index.html">
 <link rel="alternate" hreflang="ru" href="index.html">
+<meta property="og:title" content="ARENARCH — командная PvP-арена">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arenarch.com/ru/">
+<meta property="og:description" content="ARENARCH — быстрая командная арена для тех, кто любит PvP в классических MMO, но не любит гринд. Дуэли 1х1 и командные бои 3х3 без лекарей, все равны с первой минуты.">
+<meta property="og:image" content="https://arenarch.com/assets/img/arenarch.jpg">
+<meta property="og:image:width" content="1881">
+<meta property="og:image:height" content="836">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/logo-emblem.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Cormorant+SC:wght@600;700&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=20261207">
-<script src="../assets/home-gameplay.js" defer></script>
+<link rel="stylesheet" href="../assets/style.css?v=261216a">
+<script src="../assets/home-gameplay.js?v=261216a" defer></script>
+<meta name="theme-color" content="#0a0c11">
+<script src="../assets/navigation.js?v=261216a" defer></script>
+<link rel="preload" as="image" href="../assets/img/champions/warrior.webp" fetchpriority="high">
+<link rel="stylesheet" href="../assets/arena.css?v=261216a">
 </head>
-<body>
+<body class="home">
 
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="index.html"><img src="../assets/img/logo-emblem.png" alt="">ARENARCH</a>
-    <nav class="nav" aria-label="Разделы">
+    <button type="button" class="toggle-nav" hidden aria-controls="primary" aria-expanded="false" aria-label="Меню"><i></i></button>
+    <nav id="primary" class="nav" aria-label="Разделы">
       <a href="index.html" aria-current="page">Об игре</a>
       <a href="heroes.html">Герои</a>
       <a href="tournaments.html">Турниры</a>
@@ -27,64 +38,150 @@
       <a href="book.html">Книга</a>
       <a href="survey.html">Опрос</a>
       <a href="#discord">Сообщество</a>
-      <a class="lang" href="../index.html" hreflang="en" lang="en">EN</a>
+      <a class="lang" href="../index.html" hreflang="en" lang="en"><svg aria-hidden="true" class="i i-globe" viewBox="0 0 48 48"><use href="../assets/symbols.svg#globe"/></svg>EN</a>
     </nav>
+    <a class="guild" aria-label="Discord" href="https://discord.gg/h4DpEvx2fJ" target="_blank" rel="noopener"><svg aria-hidden="true" class="i i-discord" viewBox="0 0 48 48"><use href="../assets/symbols.svg#discord"/></svg>Discord</a>
   </div>
 </header>
 
 <main>
-  <div class="hero">
-    <div class="wrap hero-layout">
-      <div class="hero-intro">
-        <img class="emblem" src="../assets/img/logo-emblem.png" alt="Эмблема ARENARCH: корона над буквой A">
+  <div class="showcase" data-scene="warrior" aria-label="Герои арены" role="region">
+    <div class="panorama" aria-hidden="true">
+      <img class="scene warrior current" fetchpriority="high" src="../assets/img/champions/warrior.webp" alt="">
+    </div>
+    <div class="embers" aria-hidden="true"></div>
+    <div class="wrap stage">
+      <div class="intro">
+        <p class="pretitle"><i></i>Бесплатная PvP-арена</p>
         <h1>ARENARCH</h1>
-        <p class="tag">Здесь есть только бой.</p>
+        <p class="motto">Здесь есть только бой.</p>
+        <div class="calls">
+          <a class="enlist" href="survey.html#beta"><svg aria-hidden="true" class="i i-swords" viewBox="0 0 48 48"><use href="../assets/symbols.svg#swords"/></svg>На бета-тест</a>
+          <a class="play-film" aria-haspopup="dialog" href="../assets/video/arena-3v3.mp4">
+            <span class="play-ring"></span>
+            <span>Смотреть бой <small>3×3 <i></i> 0:50</small></span>
+          </a>
+        </div>
       </div>
-      <figure class="hero-gameplay">
-        <figcaption id="gameplay-title">Бой на арене 3×3 <span>0:50</span></figcaption>
-        <div class="gameplay-player">
-          <video aria-labelledby="gameplay-title" controls playsinline preload="none" width="720" height="1280" poster="../assets/video/arena-3v3.jpg">
+      <div class="stage-base">
+        <a class="discover" href="#match"><svg aria-hidden="true" class="i i-down" viewBox="0 0 48 48"><use href="../assets/symbols.svg#down"/></svg>Об игре</a>
+        <div class="scenes">
+          <a class="scene-link" href="heroes.html#warrior" aria-live="polite">Воин<svg aria-hidden="true" class="i i-external" viewBox="0 0 48 48"><use href="../assets/symbols.svg#external"/></svg></a>
+          <button type="button" data-step="-1" aria-label="Предыдущий герой"><svg aria-hidden="true" class="i i-chevron" viewBox="0 0 48 48"><use href="../assets/symbols.svg#chevron"/></svg></button>
+          <button type="button" class="gem" data-slide="warrior" aria-label="Воин" aria-pressed="true"><i></i></button><button type="button" class="gem" data-slide="mage" aria-label="Маг" aria-pressed="false"><i></i></button><button type="button" class="gem" data-slide="necromancer" aria-label="Некромант" aria-pressed="false"><i></i></button>
+          <button type="button" data-step="1" aria-label="Следующий герой"><svg aria-hidden="true" class="i i-chevron" viewBox="0 0 48 48"><use href="../assets/symbols.svg#chevron"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <dialog class="cinema" aria-labelledby="gameplay-title">
+    <div class="cinema-bar">
+      <span id="gameplay-title">Бой на арене 3×3</span>
+      <button type="button" aria-label="Закрыть" autofocus>×</button>
+    </div>
+    <video aria-labelledby="gameplay-title" controls playsinline preload="none" width="720" height="1280" poster="../assets/video/arena-3v3.jpg">
             <source src="../assets/video/arena-3v3.mp4" type="video/mp4">
             <a href="../assets/video/arena-3v3.mp4">Смотреть запись боя 3×3</a>
           </video>
-          <button class="gameplay-play" type="button" aria-label="Смотреть запись боя 3×3" hidden><span aria-hidden="true"></span></button>
+  </dialog>
+  <div id="match" class="battle-facts" aria-label="Правила матча">
+    <ul class="wrap">
+        <li><svg aria-hidden="true" class="i i-swords" viewBox="0 0 48 48"><use href="../assets/symbols.svg#swords"/></svg><div><b>1×1 и 3×3</b><span>Дуэли и командные бои</span></div></li>
+        <li><svg aria-hidden="true" class="i i-helmet" viewBox="0 0 48 48"><use href="../assets/symbols.svg#helmet"/></svg><div><b>12 классов</b><span>Три стойки у каждого</span></div></li>
+        <li><svg aria-hidden="true" class="i i-cup" viewBox="0 0 48 48"><use href="../assets/symbols.svg#cup"/></svg><div><b>До двух побед</b><span>10 убийств за раунд</span></div></li>
+        <li><svg aria-hidden="true" class="i i-scale" viewBox="0 0 48 48"><use href="../assets/symbols.svg#scale"/></svg><div><b>Равные условия</b><span>Без прокачки и гринда</span></div></li>
+    </ul>
+  </div>
+  <section id="ults">
+    <div class="wrap">
+      <div class="section-title">
+        <div><p class="eyebrow">Классы и ульты</p>
+        <h2>Выбери героя</h2></div>
+        <a class="line-link" href="heroes.html">Все герои <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="../assets/symbols.svg#arrow"/></svg></a>
+      </div>
+      <div class="picks">
+        <button class="pick" type="button" aria-pressed="true" aria-controls="ult-warrior" data-class="warrior">
+          <img src="../assets/img/champions/warrior.webp" loading="lazy" alt=""><span>Воин</span>
+        </button>
+        <button class="pick" type="button" aria-pressed="false" aria-controls="ult-shaman" data-class="shaman">
+          <img src="../assets/img/champions/small/shaman.webp" loading="lazy" decoding="async" alt=""><span>Шаман</span>
+        </button>
+        <button class="pick" type="button" aria-pressed="false" aria-controls="ult-predator" data-class="predator">
+          <img src="../assets/img/champions/small/predator.webp" loading="lazy" decoding="async" alt=""><span>Хищник</span>
+        </button>
+        <button class="pick" type="button" aria-pressed="false" aria-controls="ult-mage" data-class="mage">
+          <img src="../assets/img/champions/small/mage.webp" loading="lazy" decoding="async" alt=""><span>Маг</span>
+        </button>
+        <button class="pick" type="button" aria-pressed="false" aria-controls="ult-assassin" data-class="assassin">
+          <img src="../assets/img/champions/small/assassin.webp" loading="lazy" decoding="async" alt=""><span>Ассасин</span>
+        </button>
+        <button class="pick" type="button" aria-pressed="false" aria-controls="ult-blood-lord" data-class="blood-lord">
+          <img src="../assets/img/champions/small/blood-lord.webp" loading="lazy" decoding="async" alt=""><span>Лорд крови</span>
+        </button>
+        <button class="pick" type="button" aria-pressed="false" aria-controls="ult-necromancer" data-class="necromancer">
+          <img src="../assets/img/champions/small/necromancer.webp" loading="lazy" decoding="async" alt=""><span>Некромант</span>
+        </button>
+        <button class="pick" type="button" aria-pressed="false" aria-controls="ult-warlock" data-class="warlock">
+          <img src="../assets/img/champions/small/warlock.webp" loading="lazy" decoding="async" alt=""><span>Чернокнижник</span>
+        </button>
+      </div>
+      <div class="techniques" aria-live="polite">
+        <div class="technique" id="ult-warrior">
+          <img loading="lazy" src="../assets/img/skills/warrior-ultimate.webp" width="82" height="82" alt="">
+          <div><small>Ульта · Воин</small><h3>Красная Орда</h3><p>По красным полосам проносятся отряды орков. Уйди с полосы, или тебя собьют с ног.</p></div>
+          <a class="line-link" href="heroes.html#warrior">Способности и таланты <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="../assets/symbols.svg#arrow"/></svg></a>
         </div>
-      </figure>
-      <div class="hero-details">
-        <p class="lead">Бесплатная быстрая командная арена для тех, кто любит PvP в классических MMO, но не любит гринд. Дуэли 1х1 и командные бои 3х3 без лекарей, с возрождениями: все равны с первой минуты. Выбери класс и оружие, береги козыри и переиграй вражескую команду.</p>
-        <div class="actions">
-          <a class="btn" href="survey.html">Пройти опрос</a>
-          <span class="btn ghost" aria-disabled="true">Steam <span class="soon">скоро</span></span>
-          <a class="btn ghost" href="https://discord.gg/h4DpEvx2fJ" target="_blank" rel="noopener">Discord</a>
-          <a class="btn ghost" href="https://t.me/arenarch_ru" target="_blank" rel="noopener">Telegram</a>
+        <div class="technique" id="ult-shaman" hidden>
+          <img loading="lazy" src="../assets/img/skills/shaman-ultimate.webp" width="82" height="82" alt="">
+          <div><small>Ульта · Шаман</small><h3>Великая буря</h3><p>Молния бьёт с неба и скачет от игрока к игроку. Держись подальше от союзников и обходи смерч в центре.</p></div>
+          <a class="line-link" href="heroes.html#shaman">Способности и таланты <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="../assets/symbols.svg#arrow"/></svg></a>
+        </div>
+        <div class="technique" id="ult-predator" hidden>
+          <img loading="lazy" src="../assets/img/skills/predator-ultimate.webp" width="82" height="82" alt="">
+          <div><small>Ульта · Хищник</small><h3>Дикая охота</h3><p>Дождь стрел, вращающиеся арбалеты в центре и копья с неба. Спасают колонны.</p></div>
+          <a class="line-link" href="heroes.html#predator">Способности и таланты <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="../assets/symbols.svg#arrow"/></svg></a>
+        </div>
+        <div class="technique" id="ult-mage" hidden>
+          <img loading="lazy" src="../assets/img/skills/mage-ultimate.webp" width="82" height="82" alt="">
+          <div><small>Ульта · Маг</small><h3>Катаклизм</h3><p>Маг взлетает. Земля трескается, в центре закручивается водоворот. Доберись до стены, пока не грянул взрыв.</p></div>
+          <a class="line-link" href="heroes.html#mage">Способности и таланты <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="../assets/symbols.svg#arrow"/></svg></a>
+        </div>
+        <div class="technique" id="ult-assassin" hidden>
+          <img loading="lazy" src="../assets/img/skills/assassin-ultimate.webp" width="82" height="82" alt="">
+          <div><small>Ульта · Ассасин</small><h3>Мрак</h3><p>Полумрак, стаи мышей и призраки, что бросаются на Жертву. Увидел красный силуэт — шаг в сторону.</p></div>
+          <a class="line-link" href="heroes.html#assassin">Способности и таланты <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="../assets/symbols.svg#arrow"/></svg></a>
+        </div>
+        <div class="technique" id="ult-blood-lord" hidden>
+          <img loading="lazy" src="../assets/img/skills/blood-lord-ultimate.webp" width="82" height="82" alt="">
+          <div><small>Ульта · Лорд крови</small><h3>Судная ночь</h3><p>Лорд парит под кровавой луной. Кто к концу ночи будет ниже красной черты, тот погибнет.</p></div>
+          <a class="line-link" href="heroes.html#blood-lord">Способности и таланты <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="../assets/symbols.svg#arrow"/></svg></a>
+        </div>
+        <div class="technique" id="ult-necromancer" hidden>
+          <img loading="lazy" src="../assets/img/skills/necromancer-ultimate.webp" width="82" height="82" alt="">
+          <div><small>Ульта · Некромант</small><h3>Апокалипсис</h3><p>В центре встаёт надгробие, по всей арене поднимаются мёртвые. Разбей камень.</p></div>
+          <a class="line-link" href="heroes.html#necromancer">Способности и таланты <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="../assets/symbols.svg#arrow"/></svg></a>
+        </div>
+        <div class="technique" id="ult-warlock" hidden>
+          <img loading="lazy" src="../assets/img/skills/warlock-ultimate.webp" width="82" height="82" alt="">
+          <div><small>Ульта · Чернокнижник</small><h3>Армагеддон</h3><p>Открываются Врата ада, из них один за другим выходят демоны. Разбей врата.</p></div>
+          <a class="line-link" href="heroes.html#warlock">Способности и таланты <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="../assets/symbols.svg#arrow"/></svg></a>
         </div>
       </div>
     </div>
-  </div>
-
-  <div class="rules" aria-label="Правила матча">
+  </section>
+  <section class="battle">
     <div class="wrap">
-      <ul>
-        <li><b>1х1 · 3х3</b><span>дуэли и командные бои</span></li>
-        <li><b>до 2 побед</b><span>матч из трёх раундов</span></li>
-        <li><b>10 убийств</b><span>чтобы взять раунд</span></li>
-        <li><b>0 уровней</b><span>снаряжение только для вида</span></li>
-        <li><b>12 классов</b><span>у каждого 3 стойки оружия</span></li>
-      </ul>
-    </div>
-  </div>
-
-  <section>
-    <div class="wrap">
-      <p class="hook">Помнишь, ради чего ты заходил на арену? Не ради прокачки и не ради шмота. Ради <em>боя</em>. В ARENARCH есть только он.</p>
+      <div class="head"><p class="eyebrow">Правила арены</p>
+      <h2>Как проходит бой</h2></div>
       <div class="features">
-        <div><h3>Бой без лекарей</h3><p>Никакого бесконечного отхила. Защита, контроль и выбор момента решают всё. Погиб — вернулся через несколько секунд, а побеждает команда, первой набравшая нужное число убийств.</p></div>
-        <div><h3>Все равны</h3><p>Ни уровней, ни экипировки с характеристиками. Снаряжение меняет только внешний вид. Победа зависит от игры, а не от наигранных часов.</p></div>
-        <div><h3>Классы и козыри</h3><p>12 классов, у каждого три стойки оружия, таланты и козыри: мощные способности с долгой перезарядкой, которые не сбрасываются после смерти. Потратил козырь не вовремя — команда это почувствует.</p></div>
-        <div><h3>Аддоны уже встроены</h3><p>Метр урона, трекер контроля, перезарядки врагов, полосы заклинаний, рамки арены и дистанция до цели. Всё есть сразу, ставить ничего не нужно.</p></div>
-        <div><h3>Быстрые матчи</h3><p>Раунды короткие и плотные. Между раундами пауза, чтобы сменить оружие и таланты под соперника.</p></div>
-        <div><h3>Ульта на всю арену</h3><p>У каждого класса одна ульта раз в две минуты. Она меняет всю арену, и у каждой свой способ выжить. На это интересно смотреть даже со стороны.</p></div>
+        <div><h3>Бой без лекарей</h3><p>После гибели ты вернёшься на арену через несколько секунд. В бою 3×3 за это время напарникам придётся удержать позицию вдвоём.</p></div>
+        <div><h3>Все равны</h3><p>Все начинают бой на равных. На арене нет уровней, а снаряжение меняет только облик героя.</p></div>
+        <div><h3>Береги козыри</h3><p>У каждой стойки есть мощные способности с долгой перезарядкой. Гибель героя не сбрасывает их таймер.</p></div>
+        <div><h3>Всё на виду</h3><p>Следи за уроном, контролем и перезарядками врагов. Дистанция до цели, полосы заклинаний и рамки арены уже в игре.</p></div>
+        <div><h3>Быстрые матчи</h3><p>Первый, кто набрал 10 убийств, забирает раунд. Для победы нужны два раунда. В перерыве можно сменить оружие и таланты.</p></div>
+        <div><h3>Ульта на всю арену</h3><p>Раз в две минуты ты можешь изменить поле боя. От «Дикой охоты» прячься за колоннами. При «Апокалипсисе» разбей надгробие в центре.</p></div>
       </div>
+      <a class="line-link" href="tournaments.html">Форматы турниров <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="../assets/symbols.svg#arrow"/></svg></a>
     </div>
   </section>
 
@@ -97,100 +194,80 @@
       </div>
       <div class="gates">
         <article class="gate">
-          <div class="sky" style="background-image:url('../assets/img/backdrop-bigorc.jpg')"></div>
-          <img class="face" src="../assets/img/portrait-orc.png" alt="Портрет орка">
+          <div class="sky"><img loading="lazy" src="../assets/img/backdrop-bigorc.jpg" alt=""></div>
+          <img class="face" loading="lazy" src="../assets/img/portrait-orc.png" alt="Портрет орка">
           <div class="text">
             <h3>Орки</h3>
-            <p>Краснокожие исполины красных каньонов. Для орка арена — священное место: здесь растут в чине и решают споры кланов.</p>
+            <p>Могучие воины из красных каньонов. Для орка арена — священное место: здесь растут в чине и решают споры кланов.</p>
             <ul class="classes">
-              <li style="--c:#c69b6d"><div><b>Воин</b><span>топор, копьё и щит, меч и щит</span></div></li>
-              <li style="--c:#2b8fe8"><div><b>Шаман</b><span>молнии, тотемы, топоры и молот</span></div></li>
+              <li style="--c:#c69b6d"><div><a href="heroes.html#warrior"><b>Воин</b></a><span>топор, копьё и щит, меч и щит</span></div></li>
+              <li style="--c:#2b8fe8"><div><a href="heroes.html#shaman"><b>Шаман</b></a><span>молнии, тотемы, топоры и молот</span></div></li>
             </ul>
           </div>
         </article>
         <article class="gate">
-          <div class="sky" style="background-image:url('../assets/img/backdrop-leanorc.jpg')"></div>
-          <img class="face" src="../assets/img/portrait-elf.png" alt="Портрет эльфа">
+          <div class="sky"><img loading="lazy" src="../assets/img/backdrop-leanorc.jpg" alt=""></div>
+          <img class="face" loading="lazy" src="../assets/img/portrait-elf.png" alt="Портрет эльфа">
           <div class="text">
             <h3>Эльфы</h3>
             <p>Стройные и быстрые стражи священных рощ. Слышат духов леса и черпают силу из бирюзовых кристаллов в скалах.</p>
             <ul class="classes">
-              <li style="--c:#aad372"><div><b>Хищник</b><span>арбалет, лук, шест</span></div></li>
-              <li style="--c:#3fc7eb"><div><b>Маг</b><span>огонь, вода и земля</span></div></li>
+              <li style="--c:#aad372"><div><a href="heroes.html#predator"><b>Хищник</b></a><span>арбалет, лук, шест</span></div></li>
+              <li style="--c:#3fc7eb"><div><a href="heroes.html#mage"><b>Маг</b></a><span>огонь, вода и земля</span></div></li>
             </ul>
           </div>
         </article>
         <article class="gate">
-          <div class="sky" style="background-image:url('../assets/img/backdrop-vampire.jpg')"></div>
-          <img class="face" src="../assets/img/portrait-vampire.png" alt="Портрет вампира">
+          <div class="sky"><img loading="lazy" src="../assets/img/backdrop-vampire.jpg" alt=""></div>
+          <img class="face" loading="lazy" src="../assets/img/portrait-vampire.png" alt="Портрет вампира">
           <div class="text">
             <h3>Вампиры</h3>
             <p>Бледная знать готических замков под кровавой луной. Ждут, пока враг ошибётся, а потом берут его кровь и силы.</p>
             <ul class="classes">
-              <li style="--c:#fff468"><div><b>Ассасин</b><span>отравленные болты, кинжалы, парные мечи</span></div></li>
-              <li style="--c:#d8344d"><div><b>Лорд крови</b><span>серпы, магия крови, двуручный меч</span></div></li>
+              <li style="--c:#fff468"><div><a href="heroes.html#assassin"><b>Ассасин</b></a><span>отравленные болты, кинжалы, парные мечи</span></div></li>
+              <li style="--c:#d8344d"><div><a href="heroes.html#blood-lord"><b>Лорд крови</b></a><span>серпы, магия крови, двуручный меч</span></div></li>
             </ul>
           </div>
         </article>
         <article class="gate">
-          <div class="sky" style="background-image:url('../assets/img/backdrop-lich.jpg')"></div>
-          <img class="face" src="../assets/img/portrait-lich.png" alt="Портрет Восставшего">
+          <div class="sky"><img loading="lazy" src="../assets/img/backdrop-lich.jpg" alt=""></div>
+          <img class="face" loading="lazy" src="../assets/img/portrait-lich.png" alt="Портрет Восставшего">
           <div class="text">
             <h3>Восставшие</h3>
             <p>Восставшие владыки древних некрополей. Повелевают душами, тленом и проклятиями, а на арену приходят за новыми слугами.</p>
             <ul class="classes">
-              <li style="--c:#3fd08c"><div><b>Некромант</b><span>посох духов, скелеты, коса жнеца</span></div></li>
-              <li style="--c:#8788ee"><div><b>Чернокнижник</b><span>посох, кинжал с книгой, коса призывателя</span></div></li>
+              <li style="--c:#3fd08c"><div><a href="heroes.html#necromancer"><b>Некромант</b></a><span>посох духов, скелеты, коса жнеца</span></div></li>
+              <li style="--c:#8788ee"><div><a href="heroes.html#warlock"><b>Чернокнижник</b></a><span>посох, кинжал с книгой, коса призывателя</span></div></li>
             </ul>
           </div>
         </article>
         <article class="gate upcoming">
           <span class="release">В релизе</span>
-          <div class="sky" style="background-image:url('../assets/img/backdrop-titan.jpg')"></div>
-          <img class="face" src="../assets/img/portrait-titan.png" alt="Портрет Титана">
+          <div class="sky"><img loading="lazy" src="../assets/img/backdrop-titan.jpg" alt=""></div>
+          <img class="face" loading="lazy" src="../assets/img/portrait-titan.png" alt="Портрет Титана">
           <div class="text">
             <h3>Титаны</h3>
             <p>Исполины, чьи тела покрыты светящимися душами, заточёнными внутри. Судьи и тюремщики: сковывают, запирают и выпускают души на волю.</p>
             <ul class="classes">
-              <li style="--c:#a0a0a0"><div><b>Тюремщик</b><span>цепи, оковы и клетки</span></div></li>
-              <li style="--c:#ffffff"><div><b>Джин</b><span>эфир, иллюзии, буря и песок</span></div></li>
+              <li style="--c:#a0a0a0"><div><a href="heroes.html#jailer"><b>Тюремщик</b></a><span>цепи, оковы и клетки</span></div></li>
+              <li style="--c:#ffffff"><div><a href="heroes.html#djinn"><b>Джин</b></a><span>эфир, иллюзии, буря и песок</span></div></li>
             </ul>
           </div>
         </article>
         <article class="gate upcoming">
           <span class="release">В релизе</span>
-          <div class="sky" style="background-image:url('../assets/img/backdrop-colosseum.jpg')"></div>
-          <img class="face" src="../assets/img/portrait-human.png" alt="Портрет человека">
+          <div class="sky"><img loading="lazy" src="../assets/img/backdrop-colosseum.jpg" alt=""></div>
+          <img class="face" loading="lazy" src="../assets/img/portrait-human.png" alt="Портрет человека">
           <div class="text">
             <h3>Люди</h3>
             <p>Самая молодая раса арены. Ни вечности вампиров, ни силы орков — зато изобретательность: механизмы, взрывчатка и алхимия.</p>
             <ul class="classes">
-              <li style="--c:#e07b39"><div><b>Инженер</b><span>турели, мины и бомбы</span></div></li>
-              <li style="--c:#c45bd9"><div><b>Алхимик</b><span>мутации, кислота, ртуть и коконы</span></div></li>
+              <li style="--c:#e07b39"><div><a href="heroes.html#engineer"><b>Инженер</b></a><span>турели, мины и бомбы</span></div></li>
+              <li style="--c:#c45bd9"><div><a href="heroes.html#alchemist"><b>Алхимик</b></a><span>мутации, кислота, ртуть и коконы</span></div></li>
             </ul>
           </div>
         </article>
       </div>
-    </div>
-  </section>
-
-  <section id="ults">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Ульты</p>
-        <h2>Восемь способов перевернуть бой</h2>
-        <p>Каждую ульту слышит вся арена. У каждой свой способ выжить.</p>
-      </div>
-      <ul class="ults">
-        <li style="--c:#c69b6d"><small>Воин</small><b>Красная Орда</b><span>По красным полосам проносятся отряды орков. Уйди с полосы, или тебя собьют с ног.</span></li>
-        <li style="--c:#2b8fe8"><small>Шаман</small><b>Великая буря</b><span>Цепная молния бьёт сверху и перескакивает на всех рядом. Разбегайтесь. В центре смерч.</span></li>
-        <li style="--c:#aad372"><small>Хищник</small><b>Дикая охота</b><span>Дождь стрел, вращающиеся арбалеты в центре и копья с неба. Спасают колонны.</span></li>
-        <li style="--c:#3fc7eb"><small>Маг</small><b>Катаклизм</b><span>Маг взлетает над ареной: трещины, водоворот, огонь из земли и взрыв. Беги к стенам.</span></li>
-        <li style="--c:#fff468"><small>Ассасин</small><b>Мрак</b><span>Полумрак, стаи мышей и призраки, что бросаются на Жертву. Увидел красный силуэт — шаг в сторону.</span></li>
-        <li style="--c:#d8344d"><small>Лорд крови</small><b>Судная ночь</b><span>Лорд парит под кровавой луной. Кто к концу ночи будет ниже красной черты, тот погибнет.</span></li>
-        <li style="--c:#3fd08c"><small>Некромант</small><b>Апокалипсис</b><span>В центре встаёт надгробие, по всей арене поднимаются мёртвые. Разбей камень.</span></li>
-        <li style="--c:#8788ee"><small>Чернокнижник</small><b>Армагеддон</b><span>Открываются Врата ада, из них один за другим выходят демоны. Разбей врата.</span></li>
-      </ul>
     </div>
   </section>
 
@@ -222,6 +299,7 @@
         <a class="btn ghost" href="https://t.me/arenarch_ru" target="_blank" rel="noopener">Telegram-канал</a>
         <a class="btn ghost" href="survey.html">Пройти опрос</a>
       </div>
+      <p class="steam">Steam <span>·</span> скоро</p>
     </div>
   </section>
 </main>

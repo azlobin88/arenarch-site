@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <symbol id="globe" viewBox="0 0 48 48">
+    <g fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="24" r="20"/><ellipse cx="24" cy="24" rx="9" ry="20"/><path d="M4 24h40"/></g>
+  </symbol>
+  <symbol id="discord" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M7 10Q12 7 18 6l1.5 3q5-.7 9 0L30 6q6 1 11 4 6 11 6 24-5 5-13 7l-3-5 4-2-1-1Q24 38 14 33l-1 1 4 2-3 5Q6 39 1 34 1 21 7 10M12 25a4.3 5 0 1 0 8.6 0 4.3 5 0 1 0-8.6 0M27.4 25a4.3 5 0 1 0 8.6 0 4.3 5 0 1 0-8.6 0"/>
+  </symbol>
+  <symbol id="chevron" viewBox="0 0 48 48"><path d="m17 8 15 16-15 16" stroke="currentColor" stroke-width="3" fill="none"/></symbol>
+  <symbol id="arrow" viewBox="0 0 48 48"><path d="M2 24h41m-15-13 15 13-15 13" stroke="currentColor" stroke-width="2.6" fill="none"/></symbol>
+  <symbol id="external" viewBox="0 0 48 48"><path d="M8 40 40 8M14 8h26v26" stroke="currentColor" stroke-width="3.5" fill="none"/></symbol>
+  <symbol id="down" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2"><path d="m7 16 17 13 17-13m-30 11 13 10 13-10"/><path fill="currentColor" d="m24 10 3 4-3 4-3-4z"/></g></symbol>
+  <symbol id="swords" viewBox="0 0 48 48">
+    <g stroke="currentColor" fill="none" stroke-width="1.55" stroke-linejoin="round">
+      <path d="M32 36 7 11 4 4l7 3 25 25M9 9l25 25M27 38l4-1 6-6 1-4 3 2-12 12zM36 34l7 7-2 2-7-7m7 7 2 2 2-2-2-2"/>
+      <path d="m12 32 7-7m6-6L37 7l7-3-3 7-12 12m-6 6-7 7m23-27L27 21m-6 6-7 7m7 4-4-1-6-6-1-4-3 2 12 12zM12 34l-7 7 2 2 7-7m-7 7-2 2-2-2 2-2"/>
+      <path fill="currentColor" d="m24 4 1.4 4L29 9l-3.6 1.2L24 14l-1.4-3.8L19 9l3.6-1z" stroke="none"/>
+    </g>
+  </symbol>
+  <symbol id="helmet" viewBox="0 0 48 48">
+    <g stroke="currentColor" fill="none" stroke-width="1.55" stroke-linejoin="round">
+      <path d="M7 26Q7 9 24 6q17 3 17 20l-5-3-1 14-8 7 1-14 6-3-7 1-3 8-3-8-7-1 6 3 1 14-8-7-1-14z"/>
+      <path d="m12 23 10 3 2-4 2 4 10-3m-12-1L20 9l4-6 4 6zM9 20Q11 12 19 10m20 10q-2-8-10-10M9 26l-1 8 4 3m27-11 1 8-4 3M5 22l8-2 7 3m23-1-8-2-7 3"/>
+    </g>
+  </symbol>
+  <symbol id="cup" viewBox="0 0 48 48">
+    <g stroke="currentColor" fill="none" stroke-width="1.55" stroke-linejoin="round">
+      <path d="M10 6h28l-3 4q0 15-11 20Q13 25 13 10zm3 4h22M13 11H5q0 13 13 14m17-14h8q0 13-13 14M21 29l1 5-4 5h12l-4-5 1-5M14 43v-4h20v4zM4 29q3 7 10 8m30-8q-3 7-10 8M18 14l1 5 5 6 5-6 1-5"/>
+      <path fill="currentColor" d="m24 12 2.5 5-2.5 4-2.5-4z" stroke="none"/>
+    </g>
+  </symbol>
+  <symbol id="scale" viewBox="0 0 48 48">
+    <g stroke="currentColor" fill="none" stroke-width="1.55" stroke-linejoin="round">
+      <path d="M24 3l3 5-3 5-3-5zM4 11l5 2 12-4m23 2-5 2-12-4M9 13l-7 16h14zm30 0-7 16h14zM2 29q7 9 14 0m16 0q7 9 14 0M24 13v21l-6 6h12l-6-6M13 43h22M21 16v14m6-14v14"/>
+    </g>
+  </symbol>
+</svg>

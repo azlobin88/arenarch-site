@@ -7,83 +7,180 @@
 <meta name="description" content="ARENARCH is a fast team arena game for fans of classic MMO PvP who hate the grind. 1v1 duels and 3v3 team fights with respawns and no healers, everyone equal from minute one.">
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="alternate" hreflang="ru" href="ru/index.html">
+<meta property="og:title" content="ARENARCH — team PvP arena">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arenarch.com/">
+<meta property="og:description" content="ARENARCH is a fast team arena game for fans of classic MMO PvP who hate the grind. 1v1 duels and 3v3 team fights with respawns and no healers, everyone equal from minute one.">
+<meta property="og:image" content="https://arenarch.com/assets/img/arenarch.jpg">
+<meta property="og:image:width" content="1881">
+<meta property="og:image:height" content="836">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/logo-emblem.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Cormorant+SC:wght@600;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261207">
-<script src="assets/home-gameplay.js" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=261216a">
+<script src="assets/home-gameplay.js?v=261216a" defer></script>
+<meta name="theme-color" content="#0a0c11">
+<script src="assets/navigation.js?v=261216a" defer></script>
+<link rel="preload" as="image" href="assets/img/champions/warrior.webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/arena.css?v=261216a">
 </head>
-<body>
+<body class="home">
 
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="index.html"><img src="assets/img/logo-emblem.png" alt="">ARENARCH</a>
-    <nav class="nav" aria-label="Sections">
+    <button type="button" class="toggle-nav" hidden aria-controls="primary" aria-expanded="false" aria-label="Menu"><i></i></button>
+    <nav id="primary" class="nav" aria-label="Sections">
       <a href="index.html" aria-current="page">The game</a>
       <a href="heroes.html">Heroes</a>
       <a href="tournaments.html">Tournaments</a>
       <a href="lore.html">Lore</a>
       <a href="survey.html">Survey</a>
       <a href="#discord">Community</a>
-      <a class="lang" href="ru/index.html" hreflang="ru" lang="ru">RU</a>
+      <a class="lang" href="ru/index.html" hreflang="ru" lang="ru"><svg aria-hidden="true" class="i i-globe" viewBox="0 0 48 48"><use href="assets/symbols.svg#globe"/></svg>RU</a>
     </nav>
+    <a class="guild" aria-label="Discord" href="https://discord.gg/h4DpEvx2fJ" target="_blank" rel="noopener"><svg aria-hidden="true" class="i i-discord" viewBox="0 0 48 48"><use href="assets/symbols.svg#discord"/></svg>Discord</a>
   </div>
 </header>
 
 <main>
-  <div class="hero">
-    <div class="wrap hero-layout">
-      <div class="hero-intro">
-        <img class="emblem" src="assets/img/logo-emblem.png" alt="ARENARCH emblem: a crown over the letter A">
+  <div class="showcase" data-scene="warrior" aria-label="Champions of the arena" role="region">
+    <div class="panorama" aria-hidden="true">
+      <img class="scene warrior current" fetchpriority="high" src="assets/img/champions/warrior.webp" alt="">
+    </div>
+    <div class="embers" aria-hidden="true"></div>
+    <div class="wrap stage">
+      <div class="intro">
+        <p class="pretitle"><i></i>Free-to-play PvP arena</p>
         <h1>ARENARCH</h1>
-        <p class="tag">The fight is all there is.</p>
+        <p class="motto">All that matters is the fight.</p>
+        <div class="calls">
+          <a class="enlist" href="survey.html#beta"><svg aria-hidden="true" class="i i-swords" viewBox="0 0 48 48"><use href="assets/symbols.svg#swords"/></svg>Join the beta</a>
+          <a class="play-film" aria-haspopup="dialog" href="assets/video/arena-3v3.mp4">
+            <span class="play-ring"></span>
+            <span>Watch gameplay <small>3×3 <i></i> 0:50</small></span>
+          </a>
+        </div>
       </div>
-      <figure class="hero-gameplay">
-        <figcaption id="gameplay-title">3v3 Arena Gameplay <span>0:50</span></figcaption>
-        <div class="gameplay-player">
-          <video aria-labelledby="gameplay-title" controls playsinline preload="none" width="720" height="1280" poster="assets/video/arena-3v3.jpg">
+      <div class="stage-base">
+        <a class="discover" href="#match"><svg aria-hidden="true" class="i i-down" viewBox="0 0 48 48"><use href="assets/symbols.svg#down"/></svg>Explore</a>
+        <div class="scenes">
+          <a class="scene-link" href="heroes.html#warrior" aria-live="polite">Warrior<svg aria-hidden="true" class="i i-external" viewBox="0 0 48 48"><use href="assets/symbols.svg#external"/></svg></a>
+          <button type="button" data-step="-1" aria-label="Previous hero"><svg aria-hidden="true" class="i i-chevron" viewBox="0 0 48 48"><use href="assets/symbols.svg#chevron"/></svg></button>
+          <button type="button" class="gem" data-slide="warrior" aria-label="Warrior" aria-pressed="true"><i></i></button><button type="button" class="gem" data-slide="mage" aria-label="Mage" aria-pressed="false"><i></i></button><button type="button" class="gem" data-slide="necromancer" aria-label="Necromancer" aria-pressed="false"><i></i></button>
+          <button type="button" data-step="1" aria-label="Next hero"><svg aria-hidden="true" class="i i-chevron" viewBox="0 0 48 48"><use href="assets/symbols.svg#chevron"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <dialog class="cinema" aria-labelledby="gameplay-title">
+    <div class="cinema-bar">
+      <span id="gameplay-title">3v3 arena match</span>
+      <button type="button" aria-label="Close" autofocus>×</button>
+    </div>
+    <video aria-labelledby="gameplay-title" controls playsinline preload="none" width="720" height="1280" poster="assets/video/arena-3v3.jpg">
             <source src="assets/video/arena-3v3.mp4" type="video/mp4">
             <a href="assets/video/arena-3v3.mp4">Watch the 3v3 gameplay video</a>
           </video>
-          <button class="gameplay-play" type="button" aria-label="Play the 3v3 gameplay video" hidden><span aria-hidden="true"></span></button>
+  </dialog>
+  <div id="match" class="battle-facts" aria-label="Match rules">
+    <ul class="wrap">
+        <li><svg aria-hidden="true" class="i i-swords" viewBox="0 0 48 48"><use href="assets/symbols.svg#swords"/></svg><div><b>1v1 & 3v3</b><span>Duels and team fights</span></div></li>
+        <li><svg aria-hidden="true" class="i i-helmet" viewBox="0 0 48 48"><use href="assets/symbols.svg#helmet"/></svg><div><b>12 classes</b><span>Three styles per class</span></div></li>
+        <li><svg aria-hidden="true" class="i i-cup" viewBox="0 0 48 48"><use href="assets/symbols.svg#cup"/></svg><div><b>Best of three</b><span>10 kills to win a round</span></div></li>
+        <li><svg aria-hidden="true" class="i i-scale" viewBox="0 0 48 48"><use href="assets/symbols.svg#scale"/></svg><div><b>Equal footing</b><span>No leveling or grind</span></div></li>
+    </ul>
+  </div>
+  <section id="ults">
+    <div class="wrap">
+      <div class="section-title">
+        <div><p class="eyebrow">Classes & ultimates</p>
+        <h2>Choose your hero</h2></div>
+        <a class="line-link" href="heroes.html">All heroes <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="assets/symbols.svg#arrow"/></svg></a>
+      </div>
+      <div class="picks">
+        <button class="pick" type="button" aria-pressed="true" aria-controls="ult-warrior" data-class="warrior">
+          <img src="assets/img/champions/warrior.webp" loading="lazy" alt=""><span>Warrior</span>
+        </button>
+        <button class="pick" type="button" aria-pressed="false" aria-controls="ult-shaman" data-class="shaman">
+          <img src="assets/img/champions/small/shaman.webp" loading="lazy" decoding="async" alt=""><span>Shaman</span>
+        </button>
+        <button class="pick" type="button" aria-pressed="false" aria-controls="ult-predator" data-class="predator">
+          <img src="assets/img/champions/small/predator.webp" loading="lazy" decoding="async" alt=""><span>Predator</span>
+        </button>
+        <button class="pick" type="button" aria-pressed="false" aria-controls="ult-mage" data-class="mage">
+          <img src="assets/img/champions/small/mage.webp" loading="lazy" decoding="async" alt=""><span>Mage</span>
+        </button>
+        <button class="pick" type="button" aria-pressed="false" aria-controls="ult-assassin" data-class="assassin">
+          <img src="assets/img/champions/small/assassin.webp" loading="lazy" decoding="async" alt=""><span>Assassin</span>
+        </button>
+        <button class="pick" type="button" aria-pressed="false" aria-controls="ult-blood-lord" data-class="blood-lord">
+          <img src="assets/img/champions/small/blood-lord.webp" loading="lazy" decoding="async" alt=""><span>Blood Lord</span>
+        </button>
+        <button class="pick" type="button" aria-pressed="false" aria-controls="ult-necromancer" data-class="necromancer">
+          <img src="assets/img/champions/small/necromancer.webp" loading="lazy" decoding="async" alt=""><span>Necromancer</span>
+        </button>
+        <button class="pick" type="button" aria-pressed="false" aria-controls="ult-warlock" data-class="warlock">
+          <img src="assets/img/champions/small/warlock.webp" loading="lazy" decoding="async" alt=""><span>Warlock</span>
+        </button>
+      </div>
+      <div class="techniques" aria-live="polite">
+        <div class="technique" id="ult-warrior">
+          <img loading="lazy" src="assets/img/skills/warrior-ultimate.webp" width="82" height="82" alt="">
+          <div><small>Ultimate · Warrior</small><h3>Red Horde</h3><p>Orc squads charge down red lanes. Step off the lane or get knocked down.</p></div>
+          <a class="line-link" href="heroes.html#warrior">Abilities and talents <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="assets/symbols.svg#arrow"/></svg></a>
         </div>
-      </figure>
-      <div class="hero-details">
-        <p class="lead">A free, fast team arena game for fans of classic MMO PvP who hate the grind. 1v1 duels and 3v3 team fights with respawns and no healers, everyone equal from minute one. Pick a class and a weapon, save your trump cards and outplay the enemy team.</p>
-        <div class="actions">
-          <a class="btn" href="survey.html">Take the survey</a>
-          <span class="btn ghost" aria-disabled="true">Steam <span class="soon">coming soon</span></span>
-          <a class="btn ghost" href="https://discord.gg/h4DpEvx2fJ" target="_blank" rel="noopener">Discord</a>
-          <a class="btn ghost" href="https://t.me/arenarch" target="_blank" rel="noopener">Telegram</a>
+        <div class="technique" id="ult-shaman" hidden>
+          <img loading="lazy" src="assets/img/skills/shaman-ultimate.webp" width="82" height="82" alt="">
+          <div><small>Ultimate · Shaman</small><h3>Great Storm</h3><p>Chain lightning strikes from above and jumps to everyone nearby. Scatter. A tornado spins in the middle.</p></div>
+          <a class="line-link" href="heroes.html#shaman">Abilities and talents <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="assets/symbols.svg#arrow"/></svg></a>
+        </div>
+        <div class="technique" id="ult-predator" hidden>
+          <img loading="lazy" src="assets/img/skills/predator-ultimate.webp" width="82" height="82" alt="">
+          <div><small>Ultimate · Predator</small><h3>Wild Hunt</h3><p>A rain of arrows, spinning crossbows in the middle and spears from the sky. Pillars save you.</p></div>
+          <a class="line-link" href="heroes.html#predator">Abilities and talents <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="assets/symbols.svg#arrow"/></svg></a>
+        </div>
+        <div class="technique" id="ult-mage" hidden>
+          <img loading="lazy" src="assets/img/skills/mage-ultimate.webp" width="82" height="82" alt="">
+          <div><small>Ultimate · Mage</small><h3>Cataclysm</h3><p>The mage rises over the arena: cracks, a whirlpool, fire from the ground, then a blast. Run for the walls.</p></div>
+          <a class="line-link" href="heroes.html#mage">Abilities and talents <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="assets/symbols.svg#arrow"/></svg></a>
+        </div>
+        <div class="technique" id="ult-assassin" hidden>
+          <img loading="lazy" src="assets/img/skills/assassin-ultimate.webp" width="82" height="82" alt="">
+          <div><small>Ultimate · Assassin</small><h3>Gloom</h3><p>Dusk, swarms of bats and phantoms lunging at the Prey. See a red silhouette, sidestep.</p></div>
+          <a class="line-link" href="heroes.html#assassin">Abilities and talents <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="assets/symbols.svg#arrow"/></svg></a>
+        </div>
+        <div class="technique" id="ult-blood-lord" hidden>
+          <img loading="lazy" src="assets/img/skills/blood-lord-ultimate.webp" width="82" height="82" alt="">
+          <div><small>Ultimate · Blood Lord</small><h3>Judgment Night</h3><p>The lord hovers under a blood moon. Whoever ends the night below the red line dies.</p></div>
+          <a class="line-link" href="heroes.html#blood-lord">Abilities and talents <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="assets/symbols.svg#arrow"/></svg></a>
+        </div>
+        <div class="technique" id="ult-necromancer" hidden>
+          <img loading="lazy" src="assets/img/skills/necromancer-ultimate.webp" width="82" height="82" alt="">
+          <div><small>Ultimate · Necromancer</small><h3>Apocalypse</h3><p>A gravestone rises in the middle and the dead climb out all over the arena. Break the stone.</p></div>
+          <a class="line-link" href="heroes.html#necromancer">Abilities and talents <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="assets/symbols.svg#arrow"/></svg></a>
+        </div>
+        <div class="technique" id="ult-warlock" hidden>
+          <img loading="lazy" src="assets/img/skills/warlock-ultimate.webp" width="82" height="82" alt="">
+          <div><small>Ultimate · Warlock</small><h3>Armageddon</h3><p>The Gates of Hell open and demons walk out one after another. Break the gates.</p></div>
+          <a class="line-link" href="heroes.html#warlock">Abilities and talents <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="assets/symbols.svg#arrow"/></svg></a>
         </div>
       </div>
     </div>
-  </div>
-
-  <div class="rules" aria-label="Match rules">
+  </section>
+  <section class="battle">
     <div class="wrap">
-      <ul>
-        <li><b>1v1 · 3v3</b><span>duels and team fights</span></li>
-        <li><b>best of 3</b><span>rounds per match</span></li>
-        <li><b>10 kills</b><span>to take a round</span></li>
-        <li><b>0 levels</b><span>gear is cosmetic only</span></li>
-        <li><b>12 classes</b><span>3 weapon styles each</span></li>
-      </ul>
-    </div>
-  </div>
-
-  <section>
-    <div class="wrap">
-      <p class="hook">Remember why you queued for arena? Not for the levels, not for the gear. For the <em>fight</em>. In ARENARCH, the fight is all there is.</p>
+      <div class="head"><p class="eyebrow">Rules of the arena</p>
+      <h2>Inside a match</h2></div>
       <div class="features">
-        <div><h3>No healers</h3><p>No endless healing. Defensives, crowd control and timing decide everything. Die, respawn in seconds. The first team to reach the kill goal wins.</p></div>
-        <div><h3>Everyone is equal</h3><p>No levels. No stat gear. Equipment changes only how you look. You win by playing better, not by playing longer.</p></div>
-        <div><h3>Classes and trump cards</h3><p>12 classes, each with three weapon styles, talents and trump cards: powerful long cooldowns that persist through death. Burn one at the wrong moment and your team will feel it.</p></div>
-        <div><h3>Addons built in</h3><p>Damage meter, crowd control tracker, enemy cooldowns, cast bars, arena frames and distance to target. All there from the start, nothing to install.</p></div>
-        <div><h3>Fast matches</h3><p>Short, intense rounds, with a break between rounds to swap weapons and talents to counter your opponents.</p></div>
-        <div><h3>Arena-wide ultimates</h3><p>Every class has one ultimate every two minutes. It changes the whole arena, and each one has its own way to survive. It is a show even for those watching.</p></div>
+        <div><h3>No healers</h3><p>You respawn within seconds. In a team fight, your two allies have to hold on until you return.</p></div>
+        <div><h3>Equal footing</h3><p>Everyone starts on equal terms. There are no levels, and equipment only changes how you look.</p></div>
+        <div><h3>Save your trump cards</h3><p>Each weapon style has powerful abilities with long cooldowns. Those cooldowns keep running when you respawn.</p></div>
+        <div><h3>Read the fight</h3><p>Track damage, crowd control and enemy cooldowns. Cast bars, arena frames and the distance to your target are built in.</p></div>
+        <div><h3>Short rounds</h3><p>First to ten kills takes the round. Win two rounds to take the match. Swap weapons and talents between rounds.</p></div>
+        <div><h3>Arena-wide ultimates</h3><p>Once every two minutes you can change the battlefield. Hide behind pillars during Wild Hunt. Smash the tombstone to stop Apocalypse.</p></div>
       </div>
+      <a class="line-link" href="tournaments.html">Tournament formats <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="assets/symbols.svg#arrow"/></svg></a>
     </div>
   </section>
 
@@ -96,100 +193,80 @@
       </div>
       <div class="gates">
         <article class="gate">
-          <div class="sky" style="background-image:url('assets/img/backdrop-bigorc.jpg')"></div>
-          <img class="face" src="assets/img/portrait-orc.png" alt="Portrait of an orc">
+          <div class="sky"><img loading="lazy" src="assets/img/backdrop-bigorc.jpg" alt=""></div>
+          <img class="face" loading="lazy" src="assets/img/portrait-orc.png" alt="Portrait of an orc">
           <div class="text">
             <h3>Orcs</h3>
             <p>Red-skinned giants of the red canyons. To an orc the arena is sacred: here you rise in rank and settle the feuds of the clans.</p>
             <ul class="classes">
-              <li style="--c:#c69b6d"><div><b>Warrior</b><span>greataxe, spear and shield, sword and shield</span></div></li>
-              <li style="--c:#2b8fe8"><div><b>Shaman</b><span>lightning, totems, axes and hammer</span></div></li>
+              <li style="--c:#c69b6d"><div><a href="heroes.html#warrior"><b>Warrior</b></a><span>greataxe, spear and shield, sword and shield</span></div></li>
+              <li style="--c:#2b8fe8"><div><a href="heroes.html#shaman"><b>Shaman</b></a><span>lightning, totems, axes and hammer</span></div></li>
             </ul>
           </div>
         </article>
         <article class="gate">
-          <div class="sky" style="background-image:url('assets/img/backdrop-leanorc.jpg')"></div>
-          <img class="face" src="assets/img/portrait-elf.png" alt="Portrait of an elf">
+          <div class="sky"><img loading="lazy" src="assets/img/backdrop-leanorc.jpg" alt=""></div>
+          <img class="face" loading="lazy" src="assets/img/portrait-elf.png" alt="Portrait of an elf">
           <div class="text">
             <h3>Elves</h3>
             <p>Lean, swift wardens of the sacred groves. They hear the spirits of the forest and draw power from the turquoise crystals in the rocks.</p>
             <ul class="classes">
-              <li style="--c:#aad372"><div><b>Predator</b><span>crossbow, bow, staff</span></div></li>
-              <li style="--c:#3fc7eb"><div><b>Mage</b><span>fire, water and earth</span></div></li>
+              <li style="--c:#aad372"><div><a href="heroes.html#predator"><b>Predator</b></a><span>crossbow, bow, staff</span></div></li>
+              <li style="--c:#3fc7eb"><div><a href="heroes.html#mage"><b>Mage</b></a><span>fire, water and earth</span></div></li>
             </ul>
           </div>
         </article>
         <article class="gate">
-          <div class="sky" style="background-image:url('assets/img/backdrop-vampire.jpg')"></div>
-          <img class="face" src="assets/img/portrait-vampire.png" alt="Portrait of a vampire">
+          <div class="sky"><img loading="lazy" src="assets/img/backdrop-vampire.jpg" alt=""></div>
+          <img class="face" loading="lazy" src="assets/img/portrait-vampire.png" alt="Portrait of a vampire">
           <div class="text">
             <h3>Vampires</h3>
             <p>Pale nobility of gothic castles under a blood moon. They wait for the enemy to make a mistake, then take his blood and strength.</p>
             <ul class="classes">
-              <li style="--c:#fff468"><div><b>Assassin</b><span>poisoned bolts, daggers, twin swords</span></div></li>
-              <li style="--c:#d8344d"><div><b>Blood Lord</b><span>sickles, blood magic, greatsword</span></div></li>
+              <li style="--c:#fff468"><div><a href="heroes.html#assassin"><b>Assassin</b></a><span>poisoned bolts, daggers, twin swords</span></div></li>
+              <li style="--c:#d8344d"><div><a href="heroes.html#blood-lord"><b>Blood Lord</b></a><span>sickles, blood magic, greatsword</span></div></li>
             </ul>
           </div>
         </article>
         <article class="gate">
-          <div class="sky" style="background-image:url('assets/img/backdrop-lich.jpg')"></div>
-          <img class="face" src="assets/img/portrait-lich.png" alt="Portrait of one of the Risen">
+          <div class="sky"><img loading="lazy" src="assets/img/backdrop-lich.jpg" alt=""></div>
+          <img class="face" loading="lazy" src="assets/img/portrait-lich.png" alt="Portrait of one of the Risen">
           <div class="text">
             <h3>The Risen</h3>
             <p>Risen lords of ancient necropolises. They command souls, decay and curses, and come to the arena for new servants.</p>
             <ul class="classes">
-              <li style="--c:#3fd08c"><div><b>Necromancer</b><span>spirit staff, skeletons, reaper's scythe</span></div></li>
-              <li style="--c:#8788ee"><div><b>Warlock</b><span>staff, dagger and book, summoner's scythe</span></div></li>
+              <li style="--c:#3fd08c"><div><a href="heroes.html#necromancer"><b>Necromancer</b></a><span>spirit staff, skeletons, reaper's scythe</span></div></li>
+              <li style="--c:#8788ee"><div><a href="heroes.html#warlock"><b>Warlock</b></a><span>staff, dagger and book, summoner's scythe</span></div></li>
             </ul>
           </div>
         </article>
         <article class="gate upcoming">
           <span class="release">At release</span>
-          <div class="sky" style="background-image:url('assets/img/backdrop-titan.jpg')"></div>
-          <img class="face" src="assets/img/portrait-titan.png" alt="Portrait of a Titan">
+          <div class="sky"><img loading="lazy" src="assets/img/backdrop-titan.jpg" alt=""></div>
+          <img class="face" loading="lazy" src="assets/img/portrait-titan.png" alt="Portrait of a Titan">
           <div class="text">
             <h3>Titans</h3>
             <p>Giants whose bodies are covered with glowing souls imprisoned inside. Judges and jailers: they bind, lock away and set souls free.</p>
             <ul class="classes">
-              <li style="--c:#a0a0a0"><div><b>Jailer</b><span>chains, shackles and cages</span></div></li>
-              <li style="--c:#ffffff"><div><b>Djinn</b><span>ether, illusions, storm and sand</span></div></li>
+              <li style="--c:#a0a0a0"><div><a href="heroes.html#jailer"><b>Jailer</b></a><span>chains, shackles and cages</span></div></li>
+              <li style="--c:#ffffff"><div><a href="heroes.html#djinn"><b>Djinn</b></a><span>ether, illusions, storm and sand</span></div></li>
             </ul>
           </div>
         </article>
         <article class="gate upcoming">
           <span class="release">At release</span>
-          <div class="sky" style="background-image:url('assets/img/backdrop-colosseum.jpg')"></div>
-          <img class="face" src="assets/img/portrait-human.png" alt="Portrait of a human">
+          <div class="sky"><img loading="lazy" src="assets/img/backdrop-colosseum.jpg" alt=""></div>
+          <img class="face" loading="lazy" src="assets/img/portrait-human.png" alt="Portrait of a human">
           <div class="text">
             <h3>Humans</h3>
             <p>The youngest race of the arena. No vampire eternity, no orc strength — but ingenuity: machines, explosives and alchemy.</p>
             <ul class="classes">
-              <li style="--c:#e07b39"><div><b>Engineer</b><span>turrets, mines and bombs</span></div></li>
-              <li style="--c:#c45bd9"><div><b>Alchemist</b><span>mutations, acid, quicksilver and cocoons</span></div></li>
+              <li style="--c:#e07b39"><div><a href="heroes.html#engineer"><b>Engineer</b></a><span>turrets, mines and bombs</span></div></li>
+              <li style="--c:#c45bd9"><div><a href="heroes.html#alchemist"><b>Alchemist</b></a><span>mutations, acid, quicksilver and cocoons</span></div></li>
             </ul>
           </div>
         </article>
       </div>
-    </div>
-  </section>
-
-  <section id="ults">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Ultimates</p>
-        <h2>Eight ways to turn a fight</h2>
-        <p>The whole arena hears every ultimate. Each one has its own way to survive.</p>
-      </div>
-      <ul class="ults">
-        <li style="--c:#c69b6d"><small>Warrior</small><b>Red Horde</b><span>Orc squads charge down red lanes. Step off the lane or get knocked down.</span></li>
-        <li style="--c:#2b8fe8"><small>Shaman</small><b>Great Storm</b><span>Chain lightning strikes from above and jumps to everyone nearby. Scatter. A tornado spins in the middle.</span></li>
-        <li style="--c:#aad372"><small>Predator</small><b>Wild Hunt</b><span>A rain of arrows, spinning crossbows in the middle and spears from the sky. Pillars save you.</span></li>
-        <li style="--c:#3fc7eb"><small>Mage</small><b>Cataclysm</b><span>The mage rises over the arena: cracks, a whirlpool, fire from the ground, then a blast. Run for the walls.</span></li>
-        <li style="--c:#fff468"><small>Assassin</small><b>Gloom</b><span>Dusk, swarms of bats and phantoms lunging at the Prey. See a red silhouette, sidestep.</span></li>
-        <li style="--c:#d8344d"><small>Blood Lord</small><b>Judgment Night</b><span>The lord hovers under a blood moon. Whoever ends the night below the red line dies.</span></li>
-        <li style="--c:#3fd08c"><small>Necromancer</small><b>Apocalypse</b><span>A gravestone rises in the middle and the dead climb out all over the arena. Break the stone.</span></li>
-        <li style="--c:#8788ee"><small>Warlock</small><b>Armageddon</b><span>The Gates of Hell open and demons walk out one after another. Break the gates.</span></li>
-      </ul>
     </div>
   </section>
 
@@ -221,6 +298,7 @@
         <a class="btn ghost" href="https://t.me/arenarch" target="_blank" rel="noopener">Telegram channel</a>
         <a class="btn ghost" href="survey.html">Take the survey</a>
       </div>
+      <p class="steam">Steam <span>·</span> coming soon</p>
     </div>
   </section>
 </main>

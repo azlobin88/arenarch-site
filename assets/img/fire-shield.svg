@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <defs>
+    <radialGradient id="glow"><stop stop-color="#fff28a"/><stop offset=".46" stop-color="#ff6808"/><stop offset=".74" stop-color="#9f1e05"/><stop offset="1" stop-color="#250b0a"/></radialGradient>
+    <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#fffacd"/><stop offset=".32" stop-color="#ff7c15"/><stop offset=".68" stop-color="#ffdd56"/><stop offset="1" stop-color="#fffce1"/></linearGradient>
+  </defs>
+  <path fill="url(#glow)" d="M0 0h96v96H0z"/>
+  <path fill="#f74007" d="M48 91Q9 84 11 45l8 13C6 27 29 31 16 6Q42 21 32 40Q35 18 55 3L52 28Q67 27 80 11Q70 38 87 49Q84 84 48 91"/>
+  <path stroke="url(#steel)" stroke-width="4" fill="#6a150a" d="M48 12Q58 22 80 24Q80 66 48 85Q16 66 16 24Q38 22 48 12Z"/>
+  <path fill="#330914" stroke="#f5971f" d="M48 20Q58 27 73 29Q72 61 48 77Q24 61 23 29Q38 27 48 20Z"/>
+  <path fill="url(#steel)" d="M49 70Q23 56 39 40Q34 51 42 51Q56 38 46 26Q61 34 56 48Q62 44 61 39Q75 57 49 70"/>
+  <path fill="#ffffec" d="M48 69Q38 62 49 50Q47 58 54 56Q58 62 48 69"/>
+  <path d="M5 10l5 8M88 7l-4 9M91 59l-7 12M30 80l6 8M9 29l1 5" fill="none" stroke="#ffd649" stroke-width="2"/>
+</svg>
