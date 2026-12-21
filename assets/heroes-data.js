@@ -1,5 +1,5 @@
 /* Ability names and descriptions: Итог.xlsx, Способности, columns G and H. */
-/* Upcoming weapon styles: Итог.xlsx, Способности, columns B and D. */
+/* Heroes in development: ArenaRaces.h and Arena.ExportTrialSpells (in-game kits). */
 /* Talents: the in-game catalog in ArenaTalents.h. The Hunter roll follows the current ability. */
 window.ARENARCH_HEROES = [
   {
@@ -694,7 +694,7 @@ window.ARENARCH_HEROES = [
       "Эльфы",
       "Elves"
     ],
-    "portrait": "champions/predator.webp",
+    "portrait": "champions/predator.webp?v=261222b",
     "backdrop": "colosseum",
     "color": "#aad372",
     "bio": [
@@ -2734,25 +2734,171 @@ window.ARENARCH_HEROES = [
       "Титаны",
       "Titans"
     ],
-    "portrait": "portrait-titan.png",
+    "portrait": "champions/class-jailer.webp",
     "color": "#b5babf",
     "bio": [
-      "Цепи, кандалы и клетки.",
-      "Chains, shackles and cages."
+      "Тюремщик притягивает врагов гарпуном и перекрывает им путь стенами с шипами. Когда с неба опускается клетка Владыки оков, у противников остаются секунды, чтобы вырваться.",
+      "The Jailer reels enemies in with a harpoon and cuts off their escape with spiked walls. When the cage of the Lord of Shackles descends, they have seconds to break free."
     ],
     "upcoming": true,
     "stances": [
       {
+        "id": "sentinel",
         "name": [
           "Часовой",
           "Sentinel"
         ],
         "weapon": [
-          "Булава + щит",
-          "Mace + shield"
+          "Булава + щит Тюремщика",
+          "Mace + Jailer’s shield"
+        ],
+        "abilities": [
+          {
+            "kind": "ability",
+            "name": "Мощный удар",
+            "text": "Ударом булавы по щиту выпускает стальные звенья в одну или две цели. Подготовка 1 с. Каждая цель в пределах 25 м получает 125 урона.",
+            "en": [
+              "Power Strike",
+              "After a 1-second windup, strike your shield with your mace to fire steel links at up to two enemies within 25 m, dealing 125 damage to each."
+            ],
+            "icon": "jailer-mace",
+            "cooldown": 2
+          },
+          {
+            "kind": "ability",
+            "name": "Цепь опеки",
+            "text": "На 4 с принимаете 35% урона выбранного союзника. Без союзной цели получаете на 25% меньше урона.",
+            "en": [
+              "Guardian Chain",
+              "For 4 seconds, take 35% of a chosen ally’s damage in their place. With no ally selected, take 25% less damage instead."
+            ],
+            "icon": "jailer-ward",
+            "cooldown": 18
+          },
+          {
+            "kind": "ability",
+            "name": "Цепи",
+            "text": "Подтягивает к точке на земле или колонне в пределах 14 м. Повторное нажатие останавливает рывок.",
+            "en": [
+              "Grappling Chains",
+              "Pull yourself to a point on the ground or a pillar within 14 m. Recast to stop mid-dash."
+            ],
+            "icon": "jailer-swing",
+            "cooldown": 12
+          },
+          {
+            "kind": "ability",
+            "name": "Таран щитом",
+            "text": "Удар перед собой наносит 80 урона и отбрасывает на 3 м. Столкновение со стеной, колонной или клеткой оглушает на 1 с.",
+            "en": [
+              "Shield Ram",
+              "Bash enemies in front of you for 80 damage and knock them back 3 m. Hitting a wall, pillar or cage stuns them for 1 second."
+            ],
+            "icon": "jailer-bash",
+            "cooldown": 8
+          },
+          {
+            "kind": "ability",
+            "name": "Лязг кандалов",
+            "text": "Бьёт булавой по земле и наносит 85 урона врагам в радиусе 4 м. Врагов в «Оковах» приковывает к месту на 1,5 с.",
+            "en": [
+              "Rattling Shackles",
+              "Slam your mace into the ground, dealing 85 damage to enemies within 4 m. Enemies affected by Shackles are rooted for 1.5 seconds."
+            ],
+            "icon": "jailer-rattle",
+            "cooldown": 10
+          },
+          {
+            "kind": "trump",
+            "name": "Помилование",
+            "text": "Снимает с вас или союзника эффекты контроля. Звено на запястье в течение 2 с поглощает одно оглушение.",
+            "en": [
+              "Pardon",
+              "Remove crowd control effects from yourself or an ally. A chain link on the target’s wrist blocks one stun over the next 2 seconds."
+            ],
+            "icon": "jailer-pardon",
+            "cooldown": 36
+          },
+          {
+            "kind": "spender",
+            "name": "Железный напор",
+            "text": "До 5 с толкает решётку перед собой. Каждую секунду тратит 10% ярости, теснит врагов на 1 м и наносит 30 урона.",
+            "en": [
+              "Iron Advance",
+              "Push an iron grate ahead of you for up to 5 seconds. Each second costs 10% Rage, pushes enemies back 1 m and deals 30 damage."
+            ],
+            "icon": "jailer-ram",
+            "cooldown": 1
+          },
+          {
+            "kind": "trump",
+            "name": "Клетка",
+            "text": "На 4 с запирает врага в клетке. Он может атаковать и колдовать на месте.",
+            "en": [
+              "Cage",
+              "Lock an enemy in place for 4 seconds. They can still attack and cast spells inside the cage."
+            ],
+            "icon": "jailer-cage",
+            "cooldown": 24
+          },
+          {
+            "kind": "trump",
+            "name": "Железные тиски",
+            "text": "Две стены с шипами сходятся к центру. Каждая наносит 150 урона. Зажатые между стенами получают ещё 200 урона и оглушение на 2 с. Спастись можно через проходы.",
+            "en": [
+              "Iron Vise",
+              "Two spiked walls close in, each dealing 150 damage. Enemies caught between them take 200 more damage and are stunned for 2 seconds. Gaps in the walls offer an escape."
+            ],
+            "icon": "jailer-vise",
+            "cooldown": 35
+          },
+          {
+            "kind": "ability",
+            "name": "Освобождение",
+            "text": "Снимает оглушение, ослепление, страх, очарование, обездвиживание и блокировку после прерывания. Работает даже под контролем. 8 секунд после этого контроль не действует. Замедления и урон по времени не снимает.",
+            "en": [
+              "Break Free",
+              "Remove stuns, blinds, fear, charm, roots and the spell lockout from an interrupt. Usable while under crowd control. Gain immunity to crowd control for 8 seconds. Slows and damage over time remain."
+            ],
+            "icon": "trinket",
+            "cooldown": 120
+          },
+          {
+            "kind": "interrupt",
+            "name": "Кик каста",
+            "text": "Сбивает заклинание врага до 25 м, следующие 4 секунды он не может колдовать.",
+            "en": [
+              "Interrupt",
+              "Interrupt an enemy spell within 25 m and prevent the enemy from casting for 4 seconds."
+            ],
+            "icon": "jailer-kick",
+            "cooldown": 24
+          },
+          {
+            "kind": "ultimate",
+            "name": "Владыка оков",
+            "text": "С неба опускается клетка высотой 15 м. На 2-й, 4-й, 6-й и 8-й секундах Владыка стягивает врагов на 3 м и наносит 50 урона. Прутья теснят внутрь и обжигают на 50 урона в секунду. На 10-й секунде клетка захлопывается в радиусе 6 м, наносит 250 урона и запирает оставшихся внутри на 3 с. Они могут сражаться.",
+            "en": [
+              "Lord of Shackles",
+              "A 15 m tall cage descends. At 2, 4, 6 and 8 seconds, the Lord pulls enemies 3 m inward and deals 50 damage. The bars push inward and burn for 50 damage per second. At 10 seconds, the cage snaps shut in a 6 m radius, dealing 250 damage and trapping those inside for 3 seconds. They can still fight."
+            ],
+            "icon": "jailer-sovereign",
+            "cooldown": 120
+          },
+          {
+            "kind": "passive",
+            "name": "Цепной доспех",
+            "text": "Снижает входящий урон на 15%. Каждое третье попадание по вам накладывает на атакующего «Оковы» и замедляет его на 25% на 2 с.",
+            "en": [
+              "Chain Armor",
+              "Take 15% less damage. Every third hit you take applies Shackles to the attacker, slowing them by 25% for 2 seconds."
+            ],
+            "icon": "jailer-armor"
+          }
         ]
       },
       {
+        "id": "arbiter",
         "name": [
           "Вершитель",
           "Arbiter"
@@ -2760,9 +2906,154 @@ window.ARENARCH_HEROES = [
         "weapon": [
           "Два крюка на цепях",
           "Two chain hooks"
+        ],
+        "abilities": [
+          {
+            "kind": "ability",
+            "name": "Мощный удар",
+            "text": "За 1 с раскаляет оба крюка и метает их в одну или две цели на расстоянии до 25 м. Каждая цель получает 125 урона.",
+            "en": [
+              "Power Strike",
+              "Heat both hooks for 1 second, then hurl them at up to two enemies within 25 m for 125 damage each."
+            ],
+            "icon": "jailer-hooks",
+            "cooldown": 2
+          },
+          {
+            "kind": "ability",
+            "name": "Цепь опеки",
+            "text": "На 4 с принимаете 35% урона выбранного союзника. Без союзной цели получаете на 25% меньше урона.",
+            "en": [
+              "Guardian Chain",
+              "For 4 seconds, take 35% of a chosen ally’s damage in their place. With no ally selected, take 25% less damage instead."
+            ],
+            "icon": "jailer-ward",
+            "cooldown": 18
+          },
+          {
+            "kind": "ability",
+            "name": "Цепи",
+            "text": "Подтягивает к точке на земле или колонне в пределах 14 м. Повторное нажатие останавливает рывок.",
+            "en": [
+              "Grappling Chains",
+              "Pull yourself to a point on the ground or a pillar within 14 m. Recast to stop mid-dash."
+            ],
+            "icon": "jailer-swing",
+            "cooldown": 12
+          },
+          {
+            "kind": "ability",
+            "name": "Крест палача",
+            "text": "Два удара крюками по 50 урона. По цели с «Клеймом гончей» каждый удар наносит 65 урона.",
+            "en": [
+              "Executioner’s Cross",
+              "Strike twice with your hooks for 50 damage per hit, increased to 65 per hit against enemies marked with Hound’s Brand."
+            ],
+            "icon": "jailer-cross",
+            "cooldown": 5
+          },
+          {
+            "kind": "ability",
+            "name": "Крюк Тюремщика",
+            "text": "Бросает крюки в одну или две выбранные цели в пределах 20 м. Наносит каждой 60 урона и притягивает к себе.",
+            "en": [
+              "Jailer’s Hook",
+              "Hurl hooks at up to two enemies within 20 m, dealing 60 damage to each and pulling them toward you."
+            ],
+            "icon": "jailer-snare",
+            "cooldown": 14
+          },
+          {
+            "kind": "trump",
+            "name": "Помилование",
+            "text": "Снимает с вас или союзника эффекты контроля. Звено на запястье в течение 2 с поглощает одно оглушение.",
+            "en": [
+              "Pardon",
+              "Remove crowd control effects from yourself or an ally. A chain link on the target’s wrist blocks one stun over the next 2 seconds."
+            ],
+            "icon": "jailer-pardon",
+            "cooldown": 36
+          },
+          {
+            "kind": "spender",
+            "name": "Цепная пила",
+            "text": "До 5 с пилит цель цепью между крюками. За 10% ярости в секунду наносит два удара по 25 урона.",
+            "en": [
+              "Chainsaw",
+              "Saw into an enemy with the chain between your hooks for up to 5 seconds. Each second costs 10% Rage and deals two hits of 25 damage each."
+            ],
+            "icon": "jailer-saw",
+            "cooldown": 1
+          },
+          {
+            "kind": "trump",
+            "name": "Клетка",
+            "text": "На 4 с запирает врага в клетке. Он может атаковать и колдовать на месте.",
+            "en": [
+              "Cage",
+              "Lock an enemy in place for 4 seconds. They can still attack and cast spells inside the cage."
+            ],
+            "icon": "jailer-cage",
+            "cooldown": 24
+          },
+          {
+            "kind": "trump",
+            "name": "Дикая облава",
+            "text": "Из шести ворот по очереди выбегают стаи гончих с интервалом 2 с. На 13-й секунде открываются все ворота. Каждая волна один раз наносит 60 урона и сбивает с ног на 0,5 с.",
+            "en": [
+              "Wild Hunt",
+              "Packs of hounds charge from six gates in turn, 2 seconds apart. At 13 seconds, all gates open at once. Each wave hits once for 60 damage and knocks enemies down for 0.5 seconds."
+            ],
+            "icon": "jailer-hunt",
+            "cooldown": 36
+          },
+          {
+            "kind": "ability",
+            "name": "Освобождение",
+            "text": "Снимает оглушение, ослепление, страх, очарование, обездвиживание и блокировку после прерывания. Работает даже под контролем. 8 секунд после этого контроль не действует. Замедления и урон по времени не снимает.",
+            "en": [
+              "Break Free",
+              "Remove stuns, blinds, fear, charm, roots and the spell lockout from an interrupt. Usable while under crowd control. Gain immunity to crowd control for 8 seconds. Slows and damage over time remain."
+            ],
+            "icon": "trinket",
+            "cooldown": 120
+          },
+          {
+            "kind": "interrupt",
+            "name": "Кик каста",
+            "text": "Сбивает заклинание врага до 25 м, следующие 4 секунды он не может колдовать.",
+            "en": [
+              "Interrupt",
+              "Interrupt an enemy spell within 25 m and prevent the enemy from casting for 4 seconds."
+            ],
+            "icon": "jailer-kick",
+            "cooldown": 24
+          },
+          {
+            "kind": "ultimate",
+            "name": "Владыка оков",
+            "text": "С неба опускается клетка высотой 15 м. На 2-й, 4-й, 6-й и 8-й секундах Владыка стягивает врагов на 3 м и наносит 50 урона. Прутья теснят внутрь и обжигают на 50 урона в секунду. На 10-й секунде клетка захлопывается в радиусе 6 м, наносит 250 урона и запирает оставшихся внутри на 3 с. Они могут сражаться.",
+            "en": [
+              "Lord of Shackles",
+              "A 15 m tall cage descends. At 2, 4, 6 and 8 seconds, the Lord pulls enemies 3 m inward and deals 50 damage. The bars push inward and burn for 50 damage per second. At 10 seconds, the cage snaps shut in a 6 m radius, dealing 250 damage and trapping those inside for 3 seconds. They can still fight."
+            ],
+            "icon": "jailer-sovereign",
+            "cooldown": 120
+          },
+          {
+            "kind": "passive",
+            "name": "Клеймо гончей",
+            "text": "Урон повышен на 15%. Каждый третий удар по одной цели ставит клеймо на 4 с. Гончие «Дикой облавы» наносят отмеченной цели на 20% больше урона.",
+            "en": [
+              "Hound’s Brand",
+              "Deal 15% more damage. Every third hit on the same enemy brands them for 4 seconds. Your Wild Hunt hounds deal 20% more damage to branded targets."
+            ],
+            "icon": "jailer-brand"
+          }
         ]
       },
       {
+        "id": "gatekeeper",
         "name": [
           "Привратник",
           "Gatekeeper"
@@ -2770,9 +3061,154 @@ window.ARENARCH_HEROES = [
         "weapon": [
           "Гарпун с цепью",
           "Chained harpoon"
+        ],
+        "abilities": [
+          {
+            "kind": "ability",
+            "name": "Мощный удар",
+            "text": "Удар гарпуном наносит 125 урона врагу в пределах 3 м.",
+            "en": [
+              "Power Strike",
+              "Stab an enemy within 3 m with your harpoon for 125 damage."
+            ],
+            "icon": "jailer-spear",
+            "cooldown": 4
+          },
+          {
+            "kind": "ability",
+            "name": "Цепь опеки",
+            "text": "На 4 с принимаете 35% урона выбранного союзника. Без союзной цели получаете на 25% меньше урона.",
+            "en": [
+              "Guardian Chain",
+              "For 4 seconds, take 35% of a chosen ally’s damage in their place. With no ally selected, take 25% less damage instead."
+            ],
+            "icon": "jailer-ward",
+            "cooldown": 18
+          },
+          {
+            "kind": "ability",
+            "name": "Цепи",
+            "text": "Подтягивает к точке на земле или колонне в пределах 14 м. Повторное нажатие останавливает рывок.",
+            "en": [
+              "Grappling Chains",
+              "Pull yourself to a point on the ground or a pillar within 14 m. Recast to stop mid-dash."
+            ],
+            "icon": "jailer-swing",
+            "cooldown": 12
+          },
+          {
+            "kind": "ability",
+            "name": "Гарпун",
+            "text": "Бросает гарпун на цепи во врага в пределах 20 м. Нажмите повторно в течение 4 с после попадания, чтобы притянуть врага к себе.",
+            "en": [
+              "Harpoon",
+              "Throw a chained harpoon at an enemy within 20 m. Recast within 4 seconds of hitting them to reel them in."
+            ],
+            "icon": "jailer-harpoon",
+            "cooldown": 12
+          },
+          {
+            "kind": "ability",
+            "name": "Цепная завеса",
+            "text": "Перед вами или союзником в пределах 15 м на 3 с поднимается завеса из цепей шириной 5 м. Перехватывает до трёх вражеских снарядов.",
+            "en": [
+              "Chain Curtain",
+              "Raise a 5 m wide curtain of chains in front of yourself or an ally within 15 m. It intercepts up to three enemy projectiles over 3 seconds."
+            ],
+            "icon": "jailer-veil",
+            "cooldown": 16
+          },
+          {
+            "kind": "trump",
+            "name": "Помилование",
+            "text": "Снимает с вас или союзника эффекты контроля. Звено на запястье в течение 2 с поглощает одно оглушение.",
+            "en": [
+              "Pardon",
+              "Remove crowd control effects from yourself or an ally. A chain link on the target’s wrist blocks one stun over the next 2 seconds."
+            ],
+            "icon": "jailer-pardon",
+            "cooldown": 36
+          },
+          {
+            "kind": "spender",
+            "name": "Обход с фланга",
+            "text": "За 15% ярости огибает врага по дуге и бьёт гарпуном на 60 урона. Следующий рывок проходит с другой стороны.",
+            "en": [
+              "Flanking Strike",
+              "Spend 15% Rage to dash around an enemy and strike with your harpoon for 60 damage. Each dash alternates sides."
+            ],
+            "icon": "jailer-flank",
+            "cooldown": 1
+          },
+          {
+            "kind": "trump",
+            "name": "Клетка",
+            "text": "На 4 с запирает врага в клетке. Он может атаковать и колдовать на месте.",
+            "en": [
+              "Cage",
+              "Lock an enemy in place for 4 seconds. They can still attack and cast spells inside the cage."
+            ],
+            "icon": "jailer-cage",
+            "cooldown": 24
+          },
+          {
+            "kind": "trump",
+            "name": "Царство цепей",
+            "text": "На 10 с поднимает четыре механизма. Вращающиеся цепи ускоряются, наносят при касании 80 урона и замедляют на 40% на 2 с. Через цепь можно перепрыгнуть.",
+            "en": [
+              "Realm of Chains",
+              "Raise four mechanisms for 10 seconds. Their spinning chains pick up speed, dealing 80 damage on contact and slowing enemies by 40% for 2 seconds. Enemies can jump over the chains."
+            ],
+            "icon": "jailer-realm",
+            "cooldown": 32
+          },
+          {
+            "kind": "ability",
+            "name": "Освобождение",
+            "text": "Снимает оглушение, ослепление, страх, очарование, обездвиживание и блокировку после прерывания. Работает даже под контролем. 8 секунд после этого контроль не действует. Замедления и урон по времени не снимает.",
+            "en": [
+              "Break Free",
+              "Remove stuns, blinds, fear, charm, roots and the spell lockout from an interrupt. Usable while under crowd control. Gain immunity to crowd control for 8 seconds. Slows and damage over time remain."
+            ],
+            "icon": "trinket",
+            "cooldown": 120
+          },
+          {
+            "kind": "interrupt",
+            "name": "Кик каста",
+            "text": "Сбивает заклинание врага до 4,5 м, следующие 4 секунды он не может колдовать.",
+            "en": [
+              "Interrupt",
+              "Interrupt an enemy spell within 4.5 m and prevent the enemy from casting for 4 seconds."
+            ],
+            "icon": "jailer-kick",
+            "cooldown": 15
+          },
+          {
+            "kind": "ultimate",
+            "name": "Владыка оков",
+            "text": "С неба опускается клетка высотой 15 м. На 2-й, 4-й, 6-й и 8-й секундах Владыка стягивает врагов на 3 м и наносит 50 урона. Прутья теснят внутрь и обжигают на 50 урона в секунду. На 10-й секунде клетка захлопывается в радиусе 6 м, наносит 250 урона и запирает оставшихся внутри на 3 с. Они могут сражаться.",
+            "en": [
+              "Lord of Shackles",
+              "A 15 m tall cage descends. At 2, 4, 6 and 8 seconds, the Lord pulls enemies 3 m inward and deals 50 damage. The bars push inward and burn for 50 damage per second. At 10 seconds, the cage snaps shut in a 6 m radius, dealing 250 damage and trapping those inside for 3 seconds. They can still fight."
+            ],
+            "icon": "jailer-sovereign",
+            "cooldown": 120
+          },
+          {
+            "kind": "passive",
+            "name": "Цепной бег",
+            "text": "Скорость бега повышена на 15%. После рывка на 3 с остаётся цепь, замедляющая врагов на 25%.",
+            "en": [
+              "Chain Runner",
+              "Run 15% faster. Dashing leaves behind a chain that lasts 3 seconds and slows enemies by 25%."
+            ],
+            "icon": "jailer-sprint"
+          }
         ]
       }
-    ]
+    ],
+    "backdrop": "titan"
   },
   {
     "id": "djinn",
@@ -2784,45 +3220,374 @@ window.ARENARCH_HEROES = [
       "Титаны",
       "Titans"
     ],
-    "portrait": "portrait-titan.png",
+    "portrait": "champions/class-djinn.webp",
     "color": "#e1ccfb",
     "bio": [
-      "Эфир, иллюзии, буря и песок.",
-      "Ether, illusions, storms and sand."
+      "Джин поднимает из песка скелетов со щитами. В стойке Фараона он собирает песок в исполинский кулак, а в разгар боя укрывает всю арену бурей.",
+      "The Djinn raises shield-bearing skeletons from the sand. In Pharaoh stance, he shapes sand into a giant fist. At the height of battle, he engulfs the arena in a sandstorm."
     ],
     "upcoming": true,
     "stances": [
       {
+        "id": "tomb-guardian",
         "name": [
-          "Эмир",
-          "Emir"
+          "Хранитель гробниц",
+          "Tomb Guardian"
         ],
         "weapon": [
-          "Щит + скимитар",
-          "Shield + scimitar"
+          "Щит Джина + скимитар",
+          "Djinn’s shield + scimitar"
+        ],
+        "abilities": [
+          {
+            "kind": "ability",
+            "name": "Мощный удар",
+            "text": "Мощный взмах скимитара посылает песчаный серп на расстояние до 25 м. Наносит 125 урона.",
+            "en": [
+              "Power Strike",
+              "Swing your scimitar to send a crescent of sand up to 25 m, dealing 125 damage."
+            ],
+            "icon": "djinn-guardianblow",
+            "cooldown": 2
+          },
+          {
+            "kind": "ability",
+            "name": "Скелеты",
+            "text": "Пять древних щитоносцев встают в ряд перед Джином на 5 с. Стена не даёт пройти, закрывает обзор и останавливает вражеские снаряды.",
+            "en": [
+              "Skeletons",
+              "Five ancient shield bearers form a wall in front of the Djinn for 5 seconds, blocking movement, sight and enemy projectiles."
+            ],
+            "icon": "djinn-phalanx",
+            "cooldown": 18
+          },
+          {
+            "kind": "ability",
+            "name": "Песчаный шаг",
+            "text": "Перемещение за спину выбранному врагу или к курсору на расстояние до 12 м. Песчаный след наносит 45 урона каждому противнику на пути.",
+            "en": [
+              "Sand Step",
+              "Blink behind the selected enemy or toward the cursor, up to 12 m away. The trail of sand deals 45 damage to each enemy in its path."
+            ],
+            "icon": "djinn-sandstep",
+            "cooldown": 12
+          },
+          {
+            "kind": "trump",
+            "name": "Песчаный щит",
+            "text": "Поглощает 200 урона в течение 8 с. Можно укрыть себя и союзника или двух союзников. Разрушивший щит враг получает 60 урона и слепнет на 1 с.",
+            "en": [
+              "Sand Shield",
+              "Shield up to two allies. You can choose yourself as one of the targets. Each shield absorbs 200 damage over 8 seconds. An enemy who breaks it takes 60 damage and is blinded for 1 second."
+            ],
+            "icon": "djinn-sandshield",
+            "cooldown": 24
+          },
+          {
+            "kind": "spender",
+            "name": "Зыбучие пески",
+            "text": "На 6 с превращает землю перед собой в зыбучие пески. Враги внутри замедлены на 50%, не могут прыгать и совершать рывки.",
+            "en": [
+              "Quicksand",
+              "Turn the ground ahead into quicksand for 6 seconds. Enemies caught in it move 50% slower and cannot jump or dash."
+            ],
+            "icon": "djinn-quicksand",
+            "cooldown": 22
+          },
+          {
+            "kind": "trump",
+            "name": "Гробница",
+            "text": "Две мумии охраняют гробницу 9 с. Раз в секунду исцеляют союзников в радиусе 7 м на 30, раз в 3 с дают щит на 70. Враги замедлены на 35%.",
+            "en": [
+              "Tomb",
+              "Two mummies guard a tomb for 9 seconds. Allies within 7 m recover 30 health every second and gain a shield that absorbs 70 damage every 3 seconds. Enemies in the area move 35% slower."
+            ],
+            "icon": "djinn-tomb",
+            "cooldown": 45
+          },
+          {
+            "kind": "ability",
+            "name": "Освобождение",
+            "text": "Снимает оглушение, ослепление, страх, очарование, обездвиживание и блокировку после прерывания. Работает даже под контролем. 8 секунд после этого контроль не действует. Замедления и урон по времени не снимает.",
+            "en": [
+              "Break Free",
+              "Remove stuns, blinds, fear, charm, roots and the spell lockout from an interrupt. Usable while under crowd control. Gain immunity to crowd control for 8 seconds. Slows and damage over time remain."
+            ],
+            "icon": "trinket",
+            "cooldown": 120
+          },
+          {
+            "kind": "interrupt",
+            "name": "Кик каста",
+            "text": "Сбивает заклинание врага до 4,5 м, следующие 4 секунды он не может колдовать.",
+            "en": [
+              "Interrupt",
+              "Interrupt an enemy spell within 4.5 m and prevent the enemy from casting for 4 seconds."
+            ],
+            "icon": "djinn-kick",
+            "cooldown": 15
+          },
+          {
+            "kind": "ultimate",
+            "name": "Гнев Пустыни",
+            "text": "На 15 с поднимает бурю по всей арене. Вражеский обзор сокращается до 8 м, вероятность промаха увеличивается на 25%. Способности союзников восстанавливаются на 30% быстрее, урон Джина выше на 25%. Из гробницы выходят три стража и скарабеи.",
+            "en": [
+              "Wrath of the Desert",
+              "A sandstorm engulfs the arena for 15 seconds. Enemy vision drops to 8 m and miss chance rises by 25%. Allied abilities recharge 30% faster and the Djinn deals 25% more damage. Three guardians and a swarm of scarabs emerge from the tomb."
+            ],
+            "icon": "djinn-wrath",
+            "cooldown": 120
+          }
         ]
       },
       {
+        "id": "pharaoh",
         "name": [
-          "Ифрит",
-          "Ifrit"
+          "Фараон",
+          "Pharaoh"
         ],
         "weapon": [
           "Лампа + кинжал",
           "Lamp + dagger"
+        ],
+        "abilities": [
+          {
+            "kind": "ability",
+            "name": "Мощный удар",
+            "text": "Собирает из песка огромный кулак и запускает в противника. 125 урона с расстояния до 25 м. Можно выбрать две цели.",
+            "en": [
+              "Power Strike",
+              "Shape sand into a giant fist and hurl it at up to two enemies within 25 m, dealing 125 damage to each."
+            ],
+            "icon": "djinn-sandfist",
+            "cooldown": 2
+          },
+          {
+            "kind": "ability",
+            "name": "Скелеты",
+            "text": "Пять древних щитоносцев встают в ряд перед Джином на 5 с. Стена не даёт пройти, закрывает обзор и останавливает вражеские снаряды.",
+            "en": [
+              "Skeletons",
+              "Five ancient shield bearers form a wall in front of the Djinn for 5 seconds, blocking movement, sight and enemy projectiles."
+            ],
+            "icon": "djinn-phalanx",
+            "cooldown": 18
+          },
+          {
+            "kind": "ability",
+            "name": "Песчаный шаг",
+            "text": "Перемещение за спину выбранному врагу или к курсору на расстояние до 12 м. Песчаный след наносит 45 урона каждому противнику на пути.",
+            "en": [
+              "Sand Step",
+              "Blink behind the selected enemy or toward the cursor, up to 12 m away. The trail of sand deals 45 damage to each enemy in its path."
+            ],
+            "icon": "djinn-sandstep",
+            "cooldown": 12
+          },
+          {
+            "kind": "ability",
+            "name": "Песчаный обвал",
+            "text": "Обрушивает раскалённый песок на выбранную область радиусом 4 м. Наносит 160 урона, подбрасывает врагов и прерывает заклинания. Оглушение на 1 с.",
+            "en": [
+              "Sand Avalanche",
+              "Scorching sand crashes down in a 4 m radius, dealing 160 damage. Enemies are knocked into the air, interrupted and stunned for 1 second."
+            ],
+            "icon": "djinn-avalanche",
+            "cooldown": 14
+          },
+          {
+            "kind": "trump",
+            "name": "Песчаный щит",
+            "text": "Поглощает 200 урона в течение 8 с. Можно укрыть себя и союзника или двух союзников. Разрушивший щит враг получает 60 урона и слепнет на 1 с.",
+            "en": [
+              "Sand Shield",
+              "Shield up to two allies. You can choose yourself as one of the targets. Each shield absorbs 200 damage over 8 seconds. An enemy who breaks it takes 60 damage and is blinded for 1 second."
+            ],
+            "icon": "djinn-sandshield",
+            "cooldown": 24
+          },
+          {
+            "kind": "spender",
+            "name": "Зыбучие пески",
+            "text": "На 6 с превращает землю перед собой в зыбучие пески. Враги внутри замедлены на 50%, не могут прыгать и совершать рывки.",
+            "en": [
+              "Quicksand",
+              "Turn the ground ahead into quicksand for 6 seconds. Enemies caught in it move 50% slower and cannot jump or dash."
+            ],
+            "icon": "djinn-quicksand",
+            "cooldown": 22
+          },
+          {
+            "kind": "trump",
+            "name": "Мумия",
+            "text": "На 10 с призывает гигантскую мумию. Она стреляет сгустками песка, вызывает двух скелетов-магов и дважды выпускает рой скарабеев.",
+            "en": [
+              "Mummy",
+              "Summon a giant mummy for 10 seconds. It fires bolts of sand, summons two skeletal mages and unleashes two swarms of scarabs."
+            ],
+            "icon": "djinn-mummy",
+            "cooldown": 45
+          },
+          {
+            "kind": "ability",
+            "name": "Освобождение",
+            "text": "Снимает оглушение, ослепление, страх, очарование, обездвиживание и блокировку после прерывания. Работает даже под контролем. 8 секунд после этого контроль не действует. Замедления и урон по времени не снимает.",
+            "en": [
+              "Break Free",
+              "Remove stuns, blinds, fear, charm, roots and the spell lockout from an interrupt. Usable while under crowd control. Gain immunity to crowd control for 8 seconds. Slows and damage over time remain."
+            ],
+            "icon": "trinket",
+            "cooldown": 120
+          },
+          {
+            "kind": "interrupt",
+            "name": "Кик каста",
+            "text": "Сбивает заклинание врага до 25 м, следующие 4 секунды он не может колдовать.",
+            "en": [
+              "Interrupt",
+              "Interrupt an enemy spell within 25 m and prevent the enemy from casting for 4 seconds."
+            ],
+            "icon": "djinn-kick",
+            "cooldown": 24
+          },
+          {
+            "kind": "ultimate",
+            "name": "Гнев Пустыни",
+            "text": "На 15 с поднимает бурю по всей арене. Вражеский обзор сокращается до 8 м, вероятность промаха увеличивается на 25%. Способности союзников восстанавливаются на 30% быстрее, урон Джина выше на 25%. Из гробницы выходят три стража и скарабеи.",
+            "en": [
+              "Wrath of the Desert",
+              "A sandstorm engulfs the arena for 15 seconds. Enemy vision drops to 8 m and miss chance rises by 25%. Allied abilities recharge 30% faster and the Djinn deals 25% more damage. Three guardians and a swarm of scarabs emerge from the tomb."
+            ],
+            "icon": "djinn-wrath",
+            "cooldown": 120
+          }
         ]
       },
       {
+        "id": "sand-priest",
         "name": [
-          "Странник",
-          "Wanderer"
+          "Жрец песков",
+          "Sand Priest"
         ],
         "weapon": [
           "Два скимитара",
-          "Two scimitars"
+          "Twin scimitars"
+        ],
+        "abilities": [
+          {
+            "kind": "ability",
+            "name": "Мощный удар",
+            "text": "Скрещивает два скимитара и наносит 125 урона в радиусе удара 3 м.",
+            "en": [
+              "Power Strike",
+              "Cross both scimitars to strike an enemy within 3 m for 125 damage."
+            ],
+            "icon": "djinn-twinblow",
+            "cooldown": 4
+          },
+          {
+            "kind": "ability",
+            "name": "Скелеты",
+            "text": "Пять древних щитоносцев встают в ряд перед Джином на 5 с. Стена не даёт пройти, закрывает обзор и останавливает вражеские снаряды.",
+            "en": [
+              "Skeletons",
+              "Five ancient shield bearers form a wall in front of the Djinn for 5 seconds, blocking movement, sight and enemy projectiles."
+            ],
+            "icon": "djinn-phalanx",
+            "cooldown": 18
+          },
+          {
+            "kind": "ability",
+            "name": "Песчаный шаг",
+            "text": "Перемещение за спину выбранному врагу или к курсору на расстояние до 12 м. Песчаный след наносит 45 урона каждому противнику на пути.",
+            "en": [
+              "Sand Step",
+              "Blink behind the selected enemy or toward the cursor, up to 12 m away. The trail of sand deals 45 damage to each enemy in its path."
+            ],
+            "icon": "djinn-sandstep",
+            "cooldown": 12
+          },
+          {
+            "kind": "ability",
+            "name": "Рой скарабеев",
+            "text": "По три скарабея атакуют до трёх ближайших врагов в пределах 18 м. Каждый наносит 18 урона и снижает скорость атаки и чтения заклинаний на 30% на 4 с.",
+            "en": [
+              "Scarab Swarm",
+              "Send three scarabs after each of the three closest enemies within 18 m. Each scarab deals 18 damage and reduces attack and casting speed by 30% for 4 seconds."
+            ],
+            "icon": "djinn-scarabs",
+            "cooldown": 13
+          },
+          {
+            "kind": "trump",
+            "name": "Песчаный щит",
+            "text": "Поглощает 200 урона в течение 8 с. Можно укрыть себя и союзника или двух союзников. Разрушивший щит враг получает 60 урона и слепнет на 1 с.",
+            "en": [
+              "Sand Shield",
+              "Shield up to two allies. You can choose yourself as one of the targets. Each shield absorbs 200 damage over 8 seconds. An enemy who breaks it takes 60 damage and is blinded for 1 second."
+            ],
+            "icon": "djinn-sandshield",
+            "cooldown": 24
+          },
+          {
+            "kind": "spender",
+            "name": "Зыбучие пески",
+            "text": "На 6 с превращает землю перед собой в зыбучие пески. Враги внутри замедлены на 50%, не могут прыгать и совершать рывки.",
+            "en": [
+              "Quicksand",
+              "Turn the ground ahead into quicksand for 6 seconds. Enemies caught in it move 50% slower and cannot jump or dash."
+            ],
+            "icon": "djinn-quicksand",
+            "cooldown": 22
+          },
+          {
+            "kind": "trump",
+            "name": "Карающий вихрь",
+            "text": "На 5 с превращает Джина в смерч и ускоряет на 55%. Сначала отбрасывает врагов, затем стягивает к центру. Наносит 22 урона каждые 0,4 с.",
+            "en": [
+              "Punishing Cyclone",
+              "Become a whirlwind for 5 seconds and move 55% faster. Knock enemies away, then pull them to the center, dealing 22 damage every 0.4 seconds."
+            ],
+            "icon": "djinn-cyclone",
+            "cooldown": 35
+          },
+          {
+            "kind": "ability",
+            "name": "Освобождение",
+            "text": "Снимает оглушение, ослепление, страх, очарование, обездвиживание и блокировку после прерывания. Работает даже под контролем. 8 секунд после этого контроль не действует. Замедления и урон по времени не снимает.",
+            "en": [
+              "Break Free",
+              "Remove stuns, blinds, fear, charm, roots and the spell lockout from an interrupt. Usable while under crowd control. Gain immunity to crowd control for 8 seconds. Slows and damage over time remain."
+            ],
+            "icon": "trinket",
+            "cooldown": 120
+          },
+          {
+            "kind": "interrupt",
+            "name": "Кик каста",
+            "text": "Сбивает заклинание врага до 4,5 м, следующие 4 секунды он не может колдовать.",
+            "en": [
+              "Interrupt",
+              "Interrupt an enemy spell within 4.5 m and prevent the enemy from casting for 4 seconds."
+            ],
+            "icon": "djinn-kick",
+            "cooldown": 15
+          },
+          {
+            "kind": "ultimate",
+            "name": "Гнев Пустыни",
+            "text": "На 15 с поднимает бурю по всей арене. Вражеский обзор сокращается до 8 м, вероятность промаха увеличивается на 25%. Способности союзников восстанавливаются на 30% быстрее, урон Джина выше на 25%. Из гробницы выходят три стража и скарабеи.",
+            "en": [
+              "Wrath of the Desert",
+              "A sandstorm engulfs the arena for 15 seconds. Enemy vision drops to 8 m and miss chance rises by 25%. Allied abilities recharge 30% faster and the Djinn deals 25% more damage. Three guardians and a swarm of scarabs emerge from the tomb."
+            ],
+            "icon": "djinn-wrath",
+            "cooldown": 120
+          }
         ]
       }
-    ]
+    ],
+    "backdrop": "titan"
   },
   {
     "id": "engineer",
@@ -2834,15 +3599,16 @@ window.ARENARCH_HEROES = [
       "Люди",
       "Humans"
     ],
-    "portrait": "portrait-human.png",
+    "portrait": "champions/class-engineer.webp",
     "color": "#e69459",
     "bio": [
-      "Турели, мины и бомбы.",
-      "Turrets, mines and bombs."
+      "Инженер расставляет мины и турели, выручает союзников с помощью дрона и направляет залпы дирижаблей туда, куда смотрит.",
+      "The Engineer sets mines, deploys turrets and sends a drone to rescue allies. Look toward the enemy to direct the airship barrage."
     ],
     "upcoming": true,
     "stances": [
       {
+        "id": "bastion",
         "name": [
           "Бастион",
           "Bastion"
@@ -2850,9 +3616,154 @@ window.ARENARCH_HEROES = [
         "weapon": [
           "Щит + клешня",
           "Shield + claw"
+        ],
+        "abilities": [
+          {
+            "kind": "ability",
+            "name": "Мощный удар",
+            "text": "За 1 с взводит клешню и выстреливает ею на тросе. Наносит 125 урона на расстоянии до 25 м.",
+            "en": [
+              "Power Strike",
+              "Prime your claw for 1 second, then launch it on a cable to deal 125 damage to a target within 25 m."
+            ],
+            "icon": "engineer-claw",
+            "cooldown": 2
+          },
+          {
+            "kind": "ability",
+            "name": "Щит",
+            "text": "Поглощает до 180 урона за 6 с. Без союзной цели защищает вас, с одним союзником — вас обоих, с двумя — обоих союзников.",
+            "en": [
+              "Shield",
+              "Absorb up to 180 damage over 6 seconds. With no ally selected, shield yourself. Select one ally to shield both of you, or two to shield them instead."
+            ],
+            "icon": "engineer-shield",
+            "cooldown": 18
+          },
+          {
+            "kind": "ability",
+            "name": "Пружинная плита",
+            "text": "Устанавливает пружинную плиту на 30 с. Вы и союзники можете пробежать по ней, чтобы прыгнуть на 9 м в направлении движения. На плиту можно вернуться и прыгнуть снова.",
+            "en": [
+              "Springboard",
+              "Place a springboard for 30 seconds. You and your allies can run over it to leap 9 m in the direction of travel. Return to use it again."
+            ],
+            "icon": "engineer-spring",
+            "cooldown": 14
+          },
+          {
+            "kind": "ability",
+            "name": "Стальные тиски",
+            "text": "Захватывает врага клешнёй, наносит 80 урона и обездвиживает на 1 с.",
+            "en": [
+              "Steel Vise",
+              "Grab an enemy with your claw, dealing 80 damage and rooting them for 1 second."
+            ],
+            "icon": "engineer-vise",
+            "cooldown": 7
+          },
+          {
+            "kind": "ability",
+            "name": "Гидроудар",
+            "text": "Удар щитом подбрасывает врагов в радиусе 3 м и наносит им 70 урона.",
+            "en": [
+              "Hydraulic Slam",
+              "Slam your shield to launch enemies within 3 m into the air and deal 70 damage."
+            ],
+            "icon": "engineer-hydro",
+            "cooldown": 11
+          },
+          {
+            "kind": "trump",
+            "name": "Дрон-спасатель",
+            "text": "Дрон 6 с охраняет вас или союзника. При здоровье ниже 30% снимает оглушение, восстанавливает 160 здоровья и отключается. Без срабатывания перезарядка вдвое короче.",
+            "en": [
+              "Rescue Drone",
+              "A drone guards you or an ally for 6 seconds. If the target’s health falls below 30%, it removes a stun, restores 160 health and shuts down. If it never triggers, its cooldown is halved."
+            ],
+            "icon": "engineer-drone",
+            "cooldown": 36
+          },
+          {
+            "kind": "spender",
+            "name": "Силовой поршень",
+            "text": "За 15% фокуса наносит клешнёй 70 урона. Удар по обездвиженной цели даёт щит на 60 урона на 3 с.",
+            "en": [
+              "Power Piston",
+              "Spend 15% Focus to strike with your claw for 70 damage. Hitting a rooted target grants you a shield that absorbs 60 damage for 3 seconds."
+            ],
+            "icon": "engineer-piston",
+            "cooldown": 1
+          },
+          {
+            "kind": "trump",
+            "name": "Магнитная ловушка",
+            "text": "Устанавливает ловушку со 100 здоровья. Через 1 с она стягивает врагов в радиусе 5 м, прерывает заклинания и обездвиживает на 1,5 с. До разряда ловушку можно разбить.",
+            "en": [
+              "Magnetic Trap",
+              "Place a trap with 100 health. After 1 second, it pulls in enemies within 5 m, interrupts their casts and roots them for 1.5 seconds. Enemies can destroy it before it discharges."
+            ],
+            "icon": "engineer-magnet",
+            "cooldown": 24
+          },
+          {
+            "kind": "trump",
+            "name": "Шагающий форт",
+            "text": "На 8 с крепит к щиту турель. Раз в секунду она наносит 40 урона ближайшему врагу впереди в пределах 12 м. Союзники в 4 м за спиной получают на 30% меньше урона.",
+            "en": [
+              "Walking Fortress",
+              "Mount a turret on your shield for 8 seconds. Once per second it deals 40 damage to the nearest enemy in front of you within 12 m. Allies within 4 m behind you take 30% less damage."
+            ],
+            "icon": "engineer-fort",
+            "cooldown": 38
+          },
+          {
+            "kind": "ability",
+            "name": "Освобождение",
+            "text": "Снимает оглушение, ослепление, страх, очарование, обездвиживание и блокировку после прерывания. Работает даже под контролем. 8 секунд после этого контроль не действует. Замедления и урон по времени не снимает.",
+            "en": [
+              "Break Free",
+              "Remove stuns, blinds, fear, charm, roots and the spell lockout from an interrupt. Usable while under crowd control. Gain immunity to crowd control for 8 seconds. Slows and damage over time remain."
+            ],
+            "icon": "trinket",
+            "cooldown": 120
+          },
+          {
+            "kind": "interrupt",
+            "name": "Кик каста",
+            "text": "Сбивает заклинание врага до 4,5 м, следующие 4 секунды он не может колдовать.",
+            "en": [
+              "Interrupt",
+              "Interrupt an enemy spell within 4.5 m and prevent the enemy from casting for 4 seconds."
+            ],
+            "icon": "engineer-kick",
+            "cooldown": 15
+          },
+          {
+            "kind": "ultimate",
+            "name": "Воздушная эскадра",
+            "text": "В течение 10 с дирижабли каждые 2 с отмечают полосу шириной 4 м в направлении вашего взгляда. Через 1 с залп наносит в полосе 110 урона и отбрасывает врагов в стороны.",
+            "en": [
+              "Airship Squadron",
+              "For 10 seconds, airships mark a 4 m wide strip in the direction you face every 2 seconds. Each volley lands 1 second later, dealing 110 damage and knocking enemies to the sides."
+            ],
+            "icon": "engineer-fleet",
+            "cooldown": 120
+          },
+          {
+            "kind": "passive",
+            "name": "Упор",
+            "text": "Пока вы стоите на земле без движения, прямой урон спереди снижен на 15%.",
+            "en": [
+              "Brace",
+              "While standing still on the ground, take 15% less direct damage from the front."
+            ],
+            "icon": "engineer-brace"
+          }
         ]
       },
       {
+        "id": "navigator",
         "name": [
           "Штурман",
           "Navigator"
@@ -2860,19 +3771,309 @@ window.ARENARCH_HEROES = [
         "weapon": [
           "Бластер + гаечный ключ",
           "Blaster + wrench"
+        ],
+        "abilities": [
+          {
+            "kind": "ability",
+            "name": "Мощный удар",
+            "text": "За 1 с заряжает бластер и выпускает плазменный снаряд. 125 урона каждой из двух выбранных целей в пределах 25 м.",
+            "en": [
+              "Power Strike",
+              "Charge your blaster for 1 second, then fire plasma at up to two targets within 25 m for 125 damage each."
+            ],
+            "icon": "engineer-blaster",
+            "cooldown": 2
+          },
+          {
+            "kind": "ability",
+            "name": "Щит",
+            "text": "Поглощает до 180 урона за 6 с. Без союзной цели защищает вас, с одним союзником — вас обоих, с двумя — обоих союзников.",
+            "en": [
+              "Shield",
+              "Absorb up to 180 damage over 6 seconds. With no ally selected, shield yourself. Select one ally to shield both of you, or two to shield them instead."
+            ],
+            "icon": "engineer-shield",
+            "cooldown": 18
+          },
+          {
+            "kind": "ability",
+            "name": "Пружинная плита",
+            "text": "Устанавливает пружинную плиту на 30 с. Вы и союзники можете пробежать по ней, чтобы прыгнуть на 9 м в направлении движения. На плиту можно вернуться и прыгнуть снова.",
+            "en": [
+              "Springboard",
+              "Place a springboard for 30 seconds. You and your allies can run over it to leap 9 m in the direction of travel. Return to use it again."
+            ],
+            "icon": "engineer-spring",
+            "cooldown": 14
+          },
+          {
+            "kind": "ability",
+            "name": "Сигнальный болт",
+            "text": "Болт наносит 75 урона и метит врага на 5 с. Ваши турели в пределах досягаемости переключаются на него.",
+            "en": [
+              "Signal Bolt",
+              "Fire a bolt that deals 75 damage and marks the enemy for 5 seconds. Your turrets in range switch to that target."
+            ],
+            "icon": "engineer-signal",
+            "cooldown": 6
+          },
+          {
+            "kind": "ability",
+            "name": "Реактивная отдача",
+            "text": "Выстрел в землю наносит врагам в 3 м от вас 60 урона и отбрасывает вас на 7 м назад.",
+            "en": [
+              "Jet Recoil",
+              "Shoot the ground, dealing 60 damage to enemies within 3 m and launching yourself 7 m backward."
+            ],
+            "icon": "engineer-recoil",
+            "cooldown": 12
+          },
+          {
+            "kind": "trump",
+            "name": "Дрон-спасатель",
+            "text": "Дрон 6 с охраняет вас или союзника. При здоровье ниже 30% снимает оглушение, восстанавливает 160 здоровья и отключается. Без срабатывания перезарядка вдвое короче.",
+            "en": [
+              "Rescue Drone",
+              "A drone guards you or an ally for 6 seconds. If the target’s health falls below 30%, it removes a stun, restores 160 health and shuts down. If it never triggers, its cooldown is halved."
+            ],
+            "icon": "engineer-drone",
+            "cooldown": 36
+          },
+          {
+            "kind": "spender",
+            "name": "Сторожевая пушка",
+            "text": "За 20% фокуса ставит турель на 6 с. Раз в секунду она наносит 25 урона врагу в 12 м. Новая пушка заменяет предыдущую.",
+            "en": [
+              "Sentry Gun",
+              "Spend 20% Focus to deploy a turret for 6 seconds. It deals 25 damage per second to an enemy within 12 m. A new turret replaces the previous one."
+            ],
+            "icon": "engineer-turret",
+            "cooldown": 1
+          },
+          {
+            "kind": "trump",
+            "name": "Магнитная ловушка",
+            "text": "Устанавливает ловушку со 100 здоровья. Через 1 с она стягивает врагов в радиусе 5 м, прерывает заклинания и обездвиживает на 1,5 с. До разряда ловушку можно разбить.",
+            "en": [
+              "Magnetic Trap",
+              "Place a trap with 100 health. After 1 second, it pulls in enemies within 5 m, interrupts their casts and roots them for 1.5 seconds. Enemies can destroy it before it discharges."
+            ],
+            "icon": "engineer-magnet",
+            "cooldown": 24
+          },
+          {
+            "kind": "trump",
+            "name": "Перекрёстный огонь",
+            "text": "На 8 с ставит две турели в 6 м друг от друга. У каждой 150 здоровья. Раз в секунду наносят по 25 урона отмеченному или ближайшему врагу в 15 м.",
+            "en": [
+              "Crossfire",
+              "Deploy two turrets 6 m apart for 8 seconds. Each has 150 health and fires once per second for 25 damage at a marked enemy within 15 m, or the nearest enemy in range."
+            ],
+            "icon": "engineer-crossfire",
+            "cooldown": 38
+          },
+          {
+            "kind": "ability",
+            "name": "Освобождение",
+            "text": "Снимает оглушение, ослепление, страх, очарование, обездвиживание и блокировку после прерывания. Работает даже под контролем. 8 секунд после этого контроль не действует. Замедления и урон по времени не снимает.",
+            "en": [
+              "Break Free",
+              "Remove stuns, blinds, fear, charm, roots and the spell lockout from an interrupt. Usable while under crowd control. Gain immunity to crowd control for 8 seconds. Slows and damage over time remain."
+            ],
+            "icon": "trinket",
+            "cooldown": 120
+          },
+          {
+            "kind": "interrupt",
+            "name": "Кик каста",
+            "text": "Сбивает заклинание врага до 25 м, следующие 4 секунды он не может колдовать.",
+            "en": [
+              "Interrupt",
+              "Interrupt an enemy spell within 25 m and prevent the enemy from casting for 4 seconds."
+            ],
+            "icon": "engineer-kick",
+            "cooldown": 24
+          },
+          {
+            "kind": "ultimate",
+            "name": "Воздушная эскадра",
+            "text": "В течение 10 с дирижабли каждые 2 с отмечают полосу шириной 4 м в направлении вашего взгляда. Через 1 с залп наносит в полосе 110 урона и отбрасывает врагов в стороны.",
+            "en": [
+              "Airship Squadron",
+              "For 10 seconds, airships mark a 4 m wide strip in the direction you face every 2 seconds. Each volley lands 1 second later, dealing 110 damage and knocking enemies to the sides."
+            ],
+            "icon": "engineer-fleet",
+            "cooldown": 120
+          },
+          {
+            "kind": "passive",
+            "name": "Пристрелка",
+            "text": "Если вы и ваша турель попали в одну цель за 1 с, она получает ещё 35 урона. Срабатывает раз в 3 с.",
+            "en": [
+              "Target Calibration",
+              "If you and your turret hit the same enemy within 1 second of each other, they take 35 extra damage. Triggers once every 3 seconds."
+            ],
+            "icon": "engineer-calibrate"
+          }
         ]
       },
       {
+        "id": "sapper",
         "name": [
           "Сапёр",
           "Sapper"
         ],
         "weapon": [
           "Мина + сапёрная лопатка",
-          "Mine + entrenching shovel"
+          "Mine + entrenching tool"
+        ],
+        "abilities": [
+          {
+            "kind": "ability",
+            "name": "Мощный удар",
+            "text": "Удар лопаткой подрывает заряд и наносит 125 урона цели в пределах 3 м.",
+            "en": [
+              "Power Strike",
+              "Strike an enemy within 3 m with your shovel, detonating a charge for 125 damage."
+            ],
+            "icon": "engineer-spade",
+            "cooldown": 4
+          },
+          {
+            "kind": "ability",
+            "name": "Щит",
+            "text": "Поглощает до 180 урона за 6 с. Без союзной цели защищает вас, с одним союзником — вас обоих, с двумя — обоих союзников.",
+            "en": [
+              "Shield",
+              "Absorb up to 180 damage over 6 seconds. With no ally selected, shield yourself. Select one ally to shield both of you, or two to shield them instead."
+            ],
+            "icon": "engineer-shield",
+            "cooldown": 18
+          },
+          {
+            "kind": "ability",
+            "name": "Пружинная плита",
+            "text": "Устанавливает пружинную плиту на 30 с. Вы и союзники можете пробежать по ней, чтобы прыгнуть на 9 м в направлении движения. На плиту можно вернуться и прыгнуть снова.",
+            "en": [
+              "Springboard",
+              "Place a springboard for 30 seconds. You and your allies can run over it to leap 9 m in the direction of travel. Return to use it again."
+            ],
+            "icon": "engineer-spring",
+            "cooldown": 14
+          },
+          {
+            "kind": "ability",
+            "name": "Нажимная мина",
+            "text": "Закапывает мину на 15 с. Враг в 2 м взводит её. Через 0,7 с взрыв наносит 110 урона в радиусе 3 м. Одновременно до трёх мин.",
+            "en": [
+              "Pressure Mine",
+              "Bury a mine for 15 seconds. An enemy within 2 m arms it. After 0.7 seconds, it explodes for 110 damage in a 3 m radius. Up to three mines can be active at once."
+            ],
+            "icon": "engineer-mine",
+            "cooldown": 3
+          },
+          {
+            "kind": "ability",
+            "name": "Окоп",
+            "text": "Поднимает земляной вал длиной 5 м. На 4 с останавливает снаряды с обеих сторон. Вал можно перепрыгнуть.",
+            "en": [
+              "Earthwork",
+              "Raise a 5 m long earthen wall that blocks projectiles from both sides for 4 seconds. Players can jump over it."
+            ],
+            "icon": "engineer-earthwork",
+            "cooldown": 15
+          },
+          {
+            "kind": "trump",
+            "name": "Дрон-спасатель",
+            "text": "Дрон 6 с охраняет вас или союзника. При здоровье ниже 30% снимает оглушение, восстанавливает 160 здоровья и отключается. Без срабатывания перезарядка вдвое короче.",
+            "en": [
+              "Rescue Drone",
+              "A drone guards you or an ally for 6 seconds. If the target’s health falls below 30%, it removes a stun, restores 160 health and shuts down. If it never triggers, its cooldown is halved."
+            ],
+            "icon": "engineer-drone",
+            "cooldown": 36
+          },
+          {
+            "kind": "spender",
+            "name": "Граната с запалом",
+            "text": "За 15% фокуса бросает гранату к цели или курсору на расстояние до 20 м. Взрыв наносит 70 урона в радиусе 3 м и подрывает ваши нажимные мины в этой области.",
+            "en": [
+              "Fused Grenade",
+              "Spend 15% Focus to throw a grenade at your target or cursor up to 20 m away. The blast deals 70 damage in a 3 m radius and detonates your pressure mines in the area."
+            ],
+            "icon": "engineer-grenade",
+            "cooldown": 1
+          },
+          {
+            "kind": "trump",
+            "name": "Магнитная ловушка",
+            "text": "Устанавливает ловушку со 100 здоровья. Через 1 с она стягивает врагов в радиусе 5 м, прерывает заклинания и обездвиживает на 1,5 с. До разряда ловушку можно разбить.",
+            "en": [
+              "Magnetic Trap",
+              "Place a trap with 100 health. After 1 second, it pulls in enemies within 5 m, interrupts their casts and roots them for 1.5 seconds. Enemies can destroy it before it discharges."
+            ],
+            "icon": "engineer-magnet",
+            "cooldown": 24
+          },
+          {
+            "kind": "trump",
+            "name": "Огневой шнур",
+            "text": "Ставит в ряд пять мин. Нажмите повторно или подождите 8 с. Мины взрываются по очереди через 0,4 с, нанося по 80 урона в радиусе 3 м.",
+            "en": [
+              "Burning Fuse",
+              "Lay five mines in a row. Recast or wait 8 seconds to trigger them. They detonate in sequence, 0.4 seconds apart, each dealing 80 damage in a 3 m radius."
+            ],
+            "icon": "engineer-fuse",
+            "cooldown": 35
+          },
+          {
+            "kind": "ability",
+            "name": "Освобождение",
+            "text": "Снимает оглушение, ослепление, страх, очарование, обездвиживание и блокировку после прерывания. Работает даже под контролем. 8 секунд после этого контроль не действует. Замедления и урон по времени не снимает.",
+            "en": [
+              "Break Free",
+              "Remove stuns, blinds, fear, charm, roots and the spell lockout from an interrupt. Usable while under crowd control. Gain immunity to crowd control for 8 seconds. Slows and damage over time remain."
+            ],
+            "icon": "trinket",
+            "cooldown": 120
+          },
+          {
+            "kind": "interrupt",
+            "name": "Кик каста",
+            "text": "Сбивает заклинание врага до 4,5 м, следующие 4 секунды он не может колдовать.",
+            "en": [
+              "Interrupt",
+              "Interrupt an enemy spell within 4.5 m and prevent the enemy from casting for 4 seconds."
+            ],
+            "icon": "engineer-kick",
+            "cooldown": 15
+          },
+          {
+            "kind": "ultimate",
+            "name": "Воздушная эскадра",
+            "text": "В течение 10 с дирижабли каждые 2 с отмечают полосу шириной 4 м в направлении вашего взгляда. Через 1 с залп наносит в полосе 110 урона и отбрасывает врагов в стороны.",
+            "en": [
+              "Airship Squadron",
+              "For 10 seconds, airships mark a 4 m wide strip in the direction you face every 2 seconds. Each volley lands 1 second later, dealing 110 damage and knocking enemies to the sides."
+            ],
+            "icon": "engineer-fleet",
+            "cooldown": 120
+          },
+          {
+            "kind": "passive",
+            "name": "Сапёрная тропа",
+            "text": "Установка мины или попадание по врагу взрывом мины ускоряет вас на 25% на 3 с.",
+            "en": [
+              "Sapper’s Trail",
+              "Planting a mine or hitting an enemy with a mine blast increases your movement speed by 25% for 3 seconds."
+            ],
+            "icon": "engineer-trail"
+          }
         ]
       }
-    ]
+    ],
+    "backdrop": "colosseum"
   },
   {
     "id": "alchemist",
@@ -2884,15 +4085,16 @@ window.ARENARCH_HEROES = [
       "Люди",
       "Humans"
     ],
-    "portrait": "portrait-human.png",
+    "portrait": "champions/class-alchemist.webp",
     "color": "#e199e1",
     "bio": [
-      "Мутации, кислота, ртуть и коконы.",
-      "Mutations, acid, quicksilver and cocoons."
+      "Алхимик прячет союзников в янтаре и меняет собственное тело зельями. В облике Гомункула он притягивает врагов тройным крюком и заливает землю у их ног кислотой.",
+      "The Alchemist shelters allies in amber and reshapes his own body with potions. As a Homunculus, he pulls enemies in with a triple hook and floods the ground beneath them with acid."
     ],
     "upcoming": true,
     "stances": [
       {
+        "id": "homunculus",
         "name": [
           "Гомункул",
           "Homunculus"
@@ -2900,9 +4102,176 @@ window.ARENARCH_HEROES = [
         "weapon": [
           "Реторта + кинжал",
           "Retort + dagger"
+        ],
+        "abilities": [
+          {
+            "kind": "ability",
+            "name": "Мощный удар",
+            "text": "За 1 с метает из реторты костяной шип на 25 м, нанося 125 урона.",
+            "en": [
+              "Power Strike",
+              "After a 1-second cast, fire a bone spike from your retort up to 25 m, dealing 125 damage."
+            ],
+            "icon": "alchemist-spine",
+            "cooldown": 2
+          },
+          {
+            "kind": "ability",
+            "name": "Целебная сыворотка",
+            "text": "Снимает с себя или союзника яды и кровотечения. За 4 с восстанавливает 120 здоровья. За каждый снятый эффект сразу лечит ещё на 25, но не больше чем на 50.",
+            "en": [
+              "Healing Serum",
+              "Cleanse poisons and bleeds from yourself or an ally and restore 120 health over 4 seconds. Each effect removed instantly restores another 25 health, up to 50."
+            ],
+            "icon": "alchemist-serum",
+            "cooldown": 16
+          },
+          {
+            "kind": "ability",
+            "name": "Едкий дым",
+            "text": "Растворяется в дыму и скользит на 9 м вперёд, проходя сквозь врагов. Дым остаётся на 3 с. Враги в нём теряют 25 здоровья в секунду.",
+            "en": [
+              "Acrid Smoke",
+              "Dissolve into smoke and dash 9 m forward through enemies. The smoke lingers for 3 seconds, dealing 25 damage per second to enemies inside."
+            ],
+            "icon": "alchemist-smoke",
+            "cooldown": 13
+          },
+          {
+            "kind": "ability",
+            "name": "Укол слабости",
+            "text": "Кинжал наносит 60 урона. Враг бьёт на 20% слабее 4 с.",
+            "en": [
+              "Weakening Jab",
+              "Stab an enemy for 60 damage, reducing their damage by 20% for 4 seconds."
+            ],
+            "icon": "alchemist-weakness",
+            "cooldown": 8
+          },
+          {
+            "kind": "ability",
+            "name": "Веер шипов",
+            "text": "Шипы наносят 90 урона врагам в 5 м за спиной и ещё 20 за каждый слой панциря. При трёх слоях расходует один и наносит 150 урона во все стороны.",
+            "en": [
+              "Fan of Spikes",
+              "Fire spikes at enemies within 5 m behind you for 90 damage plus 20 per layer of Spiked Carapace. At 3 layers, consume one to deal 150 damage in all directions."
+            ],
+            "icon": "alchemist-fan",
+            "cooldown": 7
+          },
+          {
+            "kind": "trump",
+            "name": "Янтарный кокон",
+            "text": "На 2 с укрывает себя или союзника в коконе. Кокон поглощает 300 урона. Внутри нельзя двигаться или атаковать. Если кокон уцелел, цель лечится на 120.",
+            "en": [
+              "Amber Cocoon",
+              "Encase yourself or an ally in a cocoon that absorbs 300 damage for 2 seconds. The target cannot move or attack. If the cocoon holds, the target regains 120 health."
+            ],
+            "icon": "alchemist-cocoon",
+            "cooldown": 30
+          },
+          {
+            "kind": "spender",
+            "name": "Шипастый панцирь",
+            "text": "За 15% ресурса наращивает слой шипов на 6 с. Слой даёт щит на 50 и добавляет 20 урона «Вееру шипов». Каждый пробитый слой наносит 20 урона врагам в 3 м вокруг. До 3 слоёв.",
+            "en": [
+              "Spiked Carapace",
+              "Spend 15% of your resource to grow a layer of spikes for 6 seconds, up to 3 layers. Each absorbs 50 damage, adds 20 damage to Fan of Spikes and deals 20 damage to enemies within 3 m when broken."
+            ],
+            "icon": "alchemist-carapace",
+            "cooldown": 0.65
+          },
+          {
+            "kind": "trump",
+            "name": "Полиморф",
+            "text": "Кидает колбу в противника и превращает его в зверушку на 5 с.",
+            "en": [
+              "Polymorph",
+              "Hurl a flask at an enemy, turning them into a small animal for 5 seconds."
+            ],
+            "icon": "alchemist-polymorph",
+            "cooldown": 25
+          },
+          {
+            "kind": "trump",
+            "name": "Превращение в Гомункула",
+            "text": "Выпивает зелье и на 60 секунд превращается в Гомункула. В этой форме доступны «Тройной крюк» и «Кислота». Повторное нажатие возвращает человеческий облик.",
+            "en": [
+              "Homunculus Form",
+              "Drink a potion to become a Homunculus for 60 seconds, unlocking Triple Hook and Acid. Recast to return to human form."
+            ],
+            "icon": "alchemist-homunculus",
+            "cooldown": 60
+          },
+          {
+            "kind": "form",
+            "name": "Тройной крюк",
+            "text": "Только в облике Гомункула. Выберите направление и нажмите ЛКМ. ПКМ отменяет бросок. Крюк на трёх цепях летит на 20 м до преграды, наносит каждому вражескому герою на пути 125 урона и притягивает его к вам. После притяжки замедляет на 50% на 4 с. Проходит сквозь союзников.",
+            "en": [
+              "Triple Hook",
+              "Only in Homunculus form. Aim and left-click to throw, or right-click to cancel. A hook on three chains travels up to 20 m or until blocked. It passes through allies, deals 125 damage to every enemy hero in its path and pulls them to you, then slows them by 50% for 4 seconds."
+            ],
+            "icon": "alchemist-hook",
+            "cooldown": 12
+          },
+          {
+            "kind": "form",
+            "name": "Кислота",
+            "text": "Только в облике Гомункула. Поднимает реторту левой рукой и поливает землю перед собой на 8 м. Лужи кислоты держатся 10 с и наносят врагам в них по 2 урона в секунду. Урон от пересекающихся луж одного полива не суммируется.",
+            "en": [
+              "Acid",
+              "Only in Homunculus form. Raise the retort in your left hand and pour acid up to 8 m ahead. Pools last 10 seconds and deal 2 damage per second to enemies standing in them. Overlapping pools from the same cast do not stack."
+            ],
+            "icon": "alchemist-pour",
+            "cooldown": 14
+          },
+          {
+            "kind": "ability",
+            "name": "Освобождение",
+            "text": "Снимает оглушение, ослепление, страх, очарование, обездвиживание и блокировку после прерывания. Работает даже под контролем. 8 секунд после этого контроль не действует. Замедления и урон по времени не снимает.",
+            "en": [
+              "Break Free",
+              "Remove stuns, blinds, fear, charm, roots and the spell lockout from an interrupt. Usable while under crowd control. Gain immunity to crowd control for 8 seconds. Slows and damage over time remain."
+            ],
+            "icon": "trinket",
+            "cooldown": 120
+          },
+          {
+            "kind": "interrupt",
+            "name": "Кик каста",
+            "text": "Сбивает заклинание врага до 4,5 м, следующие 4 секунды он не может колдовать.",
+            "en": [
+              "Interrupt",
+              "Interrupt an enemy spell within 4.5 m and prevent the enemy from casting for 4 seconds."
+            ],
+            "icon": "interrupt",
+            "cooldown": 15
+          },
+          {
+            "kind": "ultimate",
+            "name": "Гремучие капли",
+            "text": "Волна ртути идёт к стенам и обратно. Перепрыгните её, чтобы избежать касания. На обратном пути под задетыми игроками остаются лужи радиусом 3 м. С 6-й секунды повторное нажатие запускает взрыв через 0,8 с. Без команды лужи взорвутся на 9-й секунде. Каждая волна и взрыв наносят врагам 100 урона и лечат своих на 45. Урон и лечение от нескольких луж не суммируются.",
+            "en": [
+              "Volatile Droplets",
+              "A wave of mercury sweeps to the arena walls and back. Jump over it to avoid contact. On its return, it leaves pools with a 3 m radius under players it hits. After 6 seconds, recast to detonate them after 0.8 seconds. Otherwise they explode at 9 seconds. Each wave and explosion deals 100 damage to enemies and heals allies for 45. Overlapping pools do not stack damage or healing."
+            ],
+            "icon": "alchemist-mercury",
+            "cooldown": 120
+          },
+          {
+            "kind": "passive",
+            "name": "Колючая спина",
+            "text": "При каждом прямом ударе в спину возвращает атакующему 5% полученного урона. Сектор 60° по центру спины. Щиты поглощают урон до расчёта возврата.",
+            "en": [
+              "Barbed Back",
+              "Direct hits within a 60° arc centered on your back reflect 5% of the damage taken to the attacker. Shields absorb damage before reflection is calculated."
+            ],
+            "icon": "alchemist-barbs"
+          }
         ]
       },
       {
+        "id": "reagent",
         "name": [
           "Реактив",
           "Reagent"
@@ -2910,9 +4279,154 @@ window.ARENARCH_HEROES = [
         "weapon": [
           "Реторта + одноручный меч",
           "Retort + one-handed sword"
+        ],
+        "abilities": [
+          {
+            "kind": "ability",
+            "name": "Мощный удар",
+            "text": "За 1 с покрывает меч горючей смесью. Взмах клинка посылает огненную дугу на 25 м и наносит цели 125 урона.",
+            "en": [
+              "Power Strike",
+              "Coat your sword in a flammable mixture for 1 second, then swing to launch an arc of fire up to 25 m, dealing 125 damage."
+            ],
+            "icon": "alchemist-arc",
+            "cooldown": 2
+          },
+          {
+            "kind": "ability",
+            "name": "Целебная сыворотка",
+            "text": "Снимает с себя или союзника яды и кровотечения. За 4 с восстанавливает 120 здоровья. За каждый снятый эффект сразу лечит ещё на 25, но не больше чем на 50.",
+            "en": [
+              "Healing Serum",
+              "Cleanse poisons and bleeds from yourself or an ally and restore 120 health over 4 seconds. Each effect removed instantly restores another 25 health, up to 50."
+            ],
+            "icon": "alchemist-serum",
+            "cooldown": 16
+          },
+          {
+            "kind": "ability",
+            "name": "Едкий дым",
+            "text": "Скользит на 9 м сквозь врагов и на 3 с оставляет дым. Дым наносит 25 урона в секунду. «Огненный выпад» поджигает всю полосу, повышая урон до 40 в секунду до рассеивания дыма.",
+            "en": [
+              "Acrid Smoke",
+              "Dash 9 m through enemies, leaving a trail of smoke that deals 25 damage per second for 3 seconds. Fiery Lunge ignites the entire trail, raising its damage to 40 per second until it disperses."
+            ],
+            "icon": "alchemist-smoke",
+            "cooldown": 13
+          },
+          {
+            "kind": "ability",
+            "name": "Едкая смесь",
+            "text": "Разбивает реторту. Враги в 3 м получают 65 урона. Кислота разъедает броню и повышает урон по ним на 10% на 5 с.",
+            "en": [
+              "Corrosive Mixture",
+              "Shatter a retort, dealing 65 damage to enemies within 3 m. Acid eats through their armor, increasing the damage they take by 10% for 5 seconds."
+            ],
+            "icon": "alchemist-acid",
+            "cooldown": 7
+          },
+          {
+            "kind": "ability",
+            "name": "Огненный выпад",
+            "text": "Рывком преодолевает 8 м. Враги на пути получают 70 урона. Кислота на них сгорает, нанося ещё 60 урона. При пересечении своего «Едкого дыма» поджигает всю полосу до её исчезновения.",
+            "en": [
+              "Fiery Lunge",
+              "Dash 8 m, dealing 70 damage to enemies in your path. Burn away any acid on them for 60 more damage. Crossing your Acrid Smoke ignites the entire trail until it disperses."
+            ],
+            "icon": "alchemist-lunge",
+            "cooldown": 10
+          },
+          {
+            "kind": "trump",
+            "name": "Янтарный кокон",
+            "text": "На 2 с укрывает себя или союзника в коконе. Кокон поглощает 300 урона. Внутри нельзя двигаться или атаковать. Если кокон уцелел, цель лечится на 120.",
+            "en": [
+              "Amber Cocoon",
+              "Encase yourself or an ally in a cocoon that absorbs 300 damage for 2 seconds. The target cannot move or attack. If the cocoon holds, the target regains 120 health."
+            ],
+            "icon": "alchemist-cocoon",
+            "cooldown": 30
+          },
+          {
+            "kind": "spender",
+            "name": "Гремучая смесь",
+            "text": "За 10% ресурса наполняет меч или когти раскалённой смесью на треть. Следующий удар взрывает до 3 зарядов по 45 урона в радиусе 3 м.",
+            "en": [
+              "Volatile Mixture",
+              "Spend 10% of your resource to add one charge to your sword or claws. Your next hit detonates up to 3 charges, each dealing 45 damage in a 3 m radius."
+            ],
+            "icon": "alchemist-charge",
+            "cooldown": 0.6
+          },
+          {
+            "kind": "trump",
+            "name": "Полиморф",
+            "text": "Кидает колбу в противника и превращает его в зверушку на 5 с.",
+            "en": [
+              "Polymorph",
+              "Hurl a flask at an enemy, turning them into a small animal for 5 seconds."
+            ],
+            "icon": "alchemist-polymorph",
+            "cooldown": 25
+          },
+          {
+            "kind": "trump",
+            "name": "Превращение в Зверя с когтями",
+            "text": "На 60 с превращается в зверя с железными когтями. Скорость бега и запас здоровья растут на 50%, автоатаки вдвое чаще. При смене формы сохраняется процент здоровья. Нажмите повторно для возврата.",
+            "en": [
+              "Clawed Beast Form",
+              "Become an iron-clawed beast for 60 seconds. Run 50% faster, gain 50% more maximum health and auto-attack twice as fast. Changing form preserves your health percentage. Recast to revert."
+            ],
+            "icon": "alchemist-beast",
+            "cooldown": 60
+          },
+          {
+            "kind": "ability",
+            "name": "Освобождение",
+            "text": "Снимает оглушение, ослепление, страх, очарование, обездвиживание и блокировку после прерывания. Работает даже под контролем. 8 секунд после этого контроль не действует. Замедления и урон по времени не снимает.",
+            "en": [
+              "Break Free",
+              "Remove stuns, blinds, fear, charm, roots and the spell lockout from an interrupt. Usable while under crowd control. Gain immunity to crowd control for 8 seconds. Slows and damage over time remain."
+            ],
+            "icon": "trinket",
+            "cooldown": 120
+          },
+          {
+            "kind": "interrupt",
+            "name": "Кик каста",
+            "text": "Сбивает заклинание врага до 4,5 м, следующие 4 секунды он не может колдовать.",
+            "en": [
+              "Interrupt",
+              "Interrupt an enemy spell within 4.5 m and prevent the enemy from casting for 4 seconds."
+            ],
+            "icon": "interrupt",
+            "cooldown": 15
+          },
+          {
+            "kind": "ultimate",
+            "name": "Гремучие капли",
+            "text": "Волна ртути идёт к стенам и обратно. Перепрыгните её, чтобы избежать касания. На обратном пути под задетыми игроками остаются лужи радиусом 3 м. С 6-й секунды повторное нажатие запускает взрыв через 0,8 с. Без команды лужи взорвутся на 9-й секунде. Каждая волна и взрыв наносят врагам 100 урона и лечат своих на 45. Урон и лечение от нескольких луж не суммируются.",
+            "en": [
+              "Volatile Droplets",
+              "A wave of mercury sweeps to the arena walls and back. Jump over it to avoid contact. On its return, it leaves pools with a 3 m radius under players it hits. After 6 seconds, recast to detonate them after 0.8 seconds. Otherwise they explode at 9 seconds. Each wave and explosion deals 100 damage to enemies and heals allies for 45. Overlapping pools do not stack damage or healing."
+            ],
+            "icon": "alchemist-mercury",
+            "cooldown": 120
+          },
+          {
+            "kind": "passive",
+            "name": "Катализатор",
+            "text": "Удар по врагу под кислотой сокращает перезарядку «Огненного выпада» на 1 с. Срабатывает не чаще раза в секунду.",
+            "en": [
+              "Catalyst",
+              "Hitting an enemy coated in acid reduces the cooldown of Fiery Lunge by 1 second. Triggers at most once per second."
+            ],
+            "icon": "alchemist-catalyst"
+          }
         ]
       },
       {
+        "id": "phantasm",
         "name": [
           "Морок",
           "Phantasm"
@@ -2920,8 +4434,153 @@ window.ARENARCH_HEROES = [
         "weapon": [
           "Кадило + кинжал",
           "Censer + dagger"
+        ],
+        "abilities": [
+          {
+            "kind": "ability",
+            "name": "Мощный удар",
+            "text": "Выпускает дым из кадила и бьёт кинжалом на 125 урона с расстояния до 3 м.",
+            "en": [
+              "Power Strike",
+              "Release smoke from your censer and strike an enemy within 3 m with your dagger for 125 damage."
+            ],
+            "icon": "alchemist-knife",
+            "cooldown": 4
+          },
+          {
+            "kind": "ability",
+            "name": "Целебная сыворотка",
+            "text": "Снимает с себя или союзника яды и кровотечения. За 4 с восстанавливает 120 здоровья. За каждый снятый эффект сразу лечит ещё на 25, но не больше чем на 50.",
+            "en": [
+              "Healing Serum",
+              "Cleanse poisons and bleeds from yourself or an ally and restore 120 health over 4 seconds. Each effect removed instantly restores another 25 health, up to 50."
+            ],
+            "icon": "alchemist-serum",
+            "cooldown": 16
+          },
+          {
+            "kind": "ability",
+            "name": "Едкий дым",
+            "text": "Растворяется в дыму и скользит на 9 м вперёд, проходя сквозь врагов. Дым остаётся на 3 с. Враги в нём теряют 25 здоровья в секунду.",
+            "en": [
+              "Acrid Smoke",
+              "Dissolve into smoke and dash 9 m forward through enemies. The smoke lingers for 3 seconds, dealing 25 damage per second to enemies inside."
+            ],
+            "icon": "alchemist-smoke",
+            "cooldown": 13
+          },
+          {
+            "kind": "ability",
+            "name": "Дурман",
+            "text": "Дым на 4 с замедляет врага на 25% и наносит 20 урона в секунду.",
+            "en": [
+              "Daze",
+              "Envelop an enemy in smoke for 4 seconds, slowing them by 25% and dealing 20 damage per second."
+            ],
+            "icon": "alchemist-daze",
+            "cooldown": 8
+          },
+          {
+            "kind": "ability",
+            "name": "Ложный след",
+            "text": "Исчезает на 2 с. За это время можно один раз нажать повторно и поменяться местами с живой дымной копией. Ударивший копию вдыхает «Дурман».",
+            "en": [
+              "False Trail",
+              "Vanish for 2 seconds, leaving a smoke double. Recast once during that time to swap places with the double if it survives. Anyone who hits the double is affected by Daze."
+            ],
+            "icon": "alchemist-decoy",
+            "cooldown": 16
+          },
+          {
+            "kind": "trump",
+            "name": "Янтарный кокон",
+            "text": "На 2 с укрывает себя или союзника в коконе. Кокон поглощает 300 урона. Внутри нельзя двигаться или атаковать. Если кокон уцелел, цель лечится на 120.",
+            "en": [
+              "Amber Cocoon",
+              "Encase yourself or an ally in a cocoon that absorbs 300 damage for 2 seconds. The target cannot move or attack. If the cocoon holds, the target regains 120 health."
+            ],
+            "icon": "alchemist-cocoon",
+            "cooldown": 30
+          },
+          {
+            "kind": "spender",
+            "name": "Удушливый ладан",
+            "text": "До 5 с раскачивает кадило за 10% ресурса в секунду. Дымные руки обвивают врагов в 5 м и наносят 30 урона в секунду, под «Дурманом» — 50.",
+            "en": [
+              "Choking Incense",
+              "Swing your censer for up to 5 seconds, spending 10% of your resource per second. Hands of smoke coil around enemies within 5 m, dealing 30 damage per second, or 50 against enemies affected by Daze."
+            ],
+            "icon": "alchemist-incense",
+            "cooldown": 4
+          },
+          {
+            "kind": "trump",
+            "name": "Полиморф",
+            "text": "Кидает колбу в противника и превращает его в зверушку на 5 с.",
+            "en": [
+              "Polymorph",
+              "Hurl a flask at an enemy, turning them into a small animal for 5 seconds."
+            ],
+            "icon": "alchemist-polymorph",
+            "cooldown": 25
+          },
+          {
+            "kind": "trump",
+            "name": "Броненосец",
+            "text": "На 60 с превращается в броненосца и катится в направлении движения вдвое быстрее обычного бега. Нажмите повторно для возврата.",
+            "en": [
+              "Armadillo",
+              "Become an armadillo for 60 seconds and roll in the direction of movement at twice your normal running speed. Recast to revert."
+            ],
+            "icon": "alchemist-armadillo",
+            "cooldown": 60
+          },
+          {
+            "kind": "ability",
+            "name": "Освобождение",
+            "text": "Снимает оглушение, ослепление, страх, очарование, обездвиживание и блокировку после прерывания. Работает даже под контролем. 8 секунд после этого контроль не действует. Замедления и урон по времени не снимает.",
+            "en": [
+              "Break Free",
+              "Remove stuns, blinds, fear, charm, roots and the spell lockout from an interrupt. Usable while under crowd control. Gain immunity to crowd control for 8 seconds. Slows and damage over time remain."
+            ],
+            "icon": "trinket",
+            "cooldown": 120
+          },
+          {
+            "kind": "interrupt",
+            "name": "Кик каста",
+            "text": "Сбивает заклинание врага до 4,5 м, следующие 4 секунды он не может колдовать.",
+            "en": [
+              "Interrupt",
+              "Interrupt an enemy spell within 4.5 m and prevent the enemy from casting for 4 seconds."
+            ],
+            "icon": "interrupt",
+            "cooldown": 15
+          },
+          {
+            "kind": "ultimate",
+            "name": "Гремучие капли",
+            "text": "Волна ртути идёт к стенам и обратно. Перепрыгните её, чтобы избежать касания. На обратном пути под задетыми игроками остаются лужи радиусом 3 м. С 6-й секунды повторное нажатие запускает взрыв через 0,8 с. Без команды лужи взорвутся на 9-й секунде. Каждая волна и взрыв наносят врагам 100 урона и лечат своих на 45. Урон и лечение от нескольких луж не суммируются.",
+            "en": [
+              "Volatile Droplets",
+              "A wave of mercury sweeps to the arena walls and back. Jump over it to avoid contact. On its return, it leaves pools with a 3 m radius under players it hits. After 6 seconds, recast to detonate them after 0.8 seconds. Otherwise they explode at 9 seconds. Each wave and explosion deals 100 damage to enemies and heals allies for 45. Overlapping pools do not stack damage or healing."
+            ],
+            "icon": "alchemist-mercury",
+            "cooldown": 120
+          },
+          {
+            "kind": "passive",
+            "name": "Лёгкие шаги",
+            "text": "В 6 м от врага под «Дурманом» Морок бежит на 20% быстрее.",
+            "en": [
+              "Light Footsteps",
+              "Run 20% faster within 6 m of an enemy affected by Daze."
+            ],
+            "icon": "alchemist-steps"
+          }
         ]
       }
-    ]
+    ],
+    "backdrop": "colosseum"
   }
 ];

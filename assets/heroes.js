@@ -30,10 +30,6 @@
     const link = element("a", "hero-card");
     link.href = "#" + hero.id;
     link.style.setProperty("--accent", hero.color);
-    if (hero.upcoming) {
-      const landscape = hero.portrait === "portrait-titan.png" ? "titan" : "colosseum";
-      link.style.setProperty("--scene", 'url("' + img + "backdrop-" + landscape + '.jpg")');
-    }
     const picture = portrait(hero);
     picture.loading = "lazy";
     const title = element("div", "hero-card-title");
@@ -48,6 +44,7 @@
 
   const kinds = {
     ability: ["Способность", "Ability"], ultimate: ["Ульта", "Ultimate"],
+    form: ["Облик Гомункула", "Homunculus form"],
     passive: ["Пассивная", "Passive"], trump: ["Козырь", "Trump card"],
     spender: ["Трата ресурса", "Resource spender"], interrupt: ["Прерывание", "Interrupt"]
   };
@@ -87,8 +84,9 @@
     const detail = element("div", "ability-detail");
     detail.setAttribute("aria-live", "polite");
     const options = stance.abilities.map(ability => {
-      const translated = !russian && ability.kind === "ultimate";
-      const [name, text] = translated ? hero.ultimateEn : [ability.name, ability.text];
+      const en = ability.en || (ability.kind === "ultimate" && hero.ultimateEn);
+      const translated = !russian && Boolean(en);
+      const [name, text] = translated ? en : [ability.name, ability.text];
       const button = element("button", "ability-choice");
       button.type = "button";
       button.setAttribute("aria-pressed", "false");
@@ -103,8 +101,13 @@
       const title = element("h3", "", option.name);
       const description = element("p", "", option.text);
       if (!option.translated) title.lang = description.lang = "ru";
-      detail.replaceChildren(icon(option.ability), element("span", "eyebrow", local(kinds[option.ability.kind])),
-        title, description, media(option.ability, option.name));
+      const meta = element("span", "eyebrow", local(kinds[option.ability.kind]));
+      const seconds = option.ability.cooldown;
+      if (seconds > 0) {
+        const value = seconds.toLocaleString(russian ? "ru-RU" : "en-US");
+        meta.append(element("span", "ability-cooldown", t("Перезарядка ", "Cooldown ") + value + t(" с", " s")));
+      }
+      detail.replaceChildren(icon(option.ability), meta, title, description, media(option.ability, option.name));
     }
 
     for (const option of options) {
@@ -149,7 +152,9 @@
     back.href = "#";
     const heading = element("h1", "", local(hero.name));
     heading.tabIndex = -1;
-    info.append(back, element("p", "eyebrow", local(hero.race)), heading, element("p", "", local(hero.bio)));
+    const race = element("p", "eyebrow", local(hero.race));
+    if (hero.upcoming) race.append(element("span", "hero-status", t("В разработке", "In development")));
+    info.append(back, race, heading, element("p", "", local(hero.bio)));
     frame.append(info, portrait(hero));
     banner.append(frame);
     return banner;
@@ -176,35 +181,25 @@
     profile.style.setProperty("--accent", hero.color);
     profile.replaceChildren(profileHeader(hero));
     const content = element("div", "wrap hero-loadout");
-    if (hero.upcoming) {
-      const list = element("ul", "stance-list stance-preview-list");
-      for (const item of hero.stances) {
-        const entry = element("li", "stance-preview");
-        entry.append(element("strong", "", local(item.name)), element("span", "", local(item.weapon)));
-        list.append(entry);
-      }
-      content.append(element("p", "hero-language-note", t("К релизу", "Coming at release")),
-        element("h2", "", t("Стойки оружия", "Weapon styles")), list);
-    } else {
-      const stance = hero.stances.find(item => item.id === stanceId) || hero.stances[0];
-      const tabs = element("nav", "stance-list");
-      tabs.setAttribute("aria-label", t("Стойки оружия", "Weapon styles"));
-      for (const item of hero.stances) {
-        const link = element("a", "stance-link");
-        link.href = "#" + hero.id + "/" + item.id;
-        link.append(element("strong", "", local(item.name)), element("span", "", local(item.weapon)));
-        if (item === stance) link.setAttribute("aria-current", "true");
-        tabs.append(link);
-      }
-      content.append(element("h2", "", t("Стойки оружия", "Weapon styles")), tabs,
-        element("h2", "", t("Способности", "Abilities")));
-      if (!russian) content.append(element("p", "hero-language-note", "Full ability descriptions are currently available in Russian."));
-      content.append(abilities(hero, stance), talents(hero));
-      if (renderedHero === hero) {
-        profile.append(content);
-        tabs.querySelector("[aria-current]").focus({ preventScroll: true });
-        return;
-      }
+    const stance = hero.stances.find(item => item.id === stanceId) || hero.stances[0];
+    const tabs = element("nav", "stance-list");
+    tabs.setAttribute("aria-label", t("Стойки оружия", "Weapon styles"));
+    for (const item of hero.stances) {
+      const link = element("a", "stance-link");
+      link.href = "#" + hero.id + "/" + item.id;
+      link.append(element("strong", "", local(item.name)), element("span", "", local(item.weapon)));
+      if (item === stance) link.setAttribute("aria-current", "true");
+      tabs.append(link);
+    }
+    content.append(element("h2", "", t("Стойки оружия", "Weapon styles")), tabs,
+      element("h2", "", t("Способности", "Abilities")));
+    if (!russian && stance.abilities.some(item => !item.en && item.kind !== "ultimate")) content.append(element("p", "hero-language-note", "Full ability descriptions are currently available in Russian."));
+    content.append(abilities(hero, stance));
+    if (hero.talents?.length) content.append(talents(hero));
+    if (renderedHero === hero) {
+      profile.append(content);
+      tabs.querySelector("[aria-current]").focus({ preventScroll: true });
+      return;
     }
     profile.append(content);
     document.title = local(hero.name) + " — ARENARCH";
