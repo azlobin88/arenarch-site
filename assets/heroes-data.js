@@ -3599,8 +3599,8 @@ window.ARENARCH_HEROES = [
       "Люди",
       "Humans"
     ],
-    "portrait": "champions/engineer.webp",
-    "thumbnail": "champions/small/engineer.webp",
+    "portrait": "champions/engineer.webp?v=261222d",
+    "thumbnail": "champions/small/engineer.webp?v=261222d",
     "color": "#e69459",
     "bio": [
       "Инженер расставляет мины и турели, выручает союзников с помощью дрона и направляет залпы дирижаблей туда, куда смотрит.",
