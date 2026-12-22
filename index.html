@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#0a0c11">
 <script src="assets/navigation.js?v=261216a" defer></script>
 <link rel="preload" as="image" href="assets/img/champions/warrior.webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/arena.css?v=261216a">
+<link rel="stylesheet" href="assets/arena.css?v=261222c">
 </head>
 <body class="home">
 
@@ -123,6 +123,18 @@
         <button class="pick" type="button" aria-pressed="false" aria-controls="ult-warlock" data-class="warlock">
           <img src="assets/img/champions/small/warlock.webp" loading="lazy" decoding="async" alt=""><span>Warlock</span>
         </button>
+        <button class="pick" type="button" aria-pressed="false" aria-controls="ult-jailer" data-class="jailer">
+          <img src="assets/img/champions/small/jailer.webp" loading="lazy" decoding="async" alt=""><span>Jailer</span>
+        </button>
+        <button class="pick" type="button" aria-pressed="false" aria-controls="ult-djinn" data-class="djinn">
+          <img src="assets/img/champions/small/djinn.webp" loading="lazy" decoding="async" alt=""><span>Djinn</span>
+        </button>
+        <button class="pick" type="button" aria-pressed="false" aria-controls="ult-engineer" data-class="engineer">
+          <img src="assets/img/champions/small/engineer.webp" loading="lazy" decoding="async" alt=""><span>Engineer</span>
+        </button>
+        <button class="pick" type="button" aria-pressed="false" aria-controls="ult-alchemist" data-class="alchemist">
+          <img src="assets/img/champions/small/alchemist.webp" loading="lazy" decoding="async" alt=""><span>Alchemist</span>
+        </button>
       </div>
       <div class="techniques" aria-live="polite">
         <div class="technique" id="ult-warrior">
@@ -165,6 +177,26 @@
           <div><small>Ultimate · Warlock</small><h3>Armageddon</h3><p>The Gates of Hell open and demons walk out one after another. Break the gates.</p></div>
           <a class="line-link" href="heroes.html#warlock">Abilities and talents <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="assets/symbols.svg#arrow"/></svg></a>
         </div>
+        <div class="technique" id="ult-jailer" hidden>
+          <img loading="lazy" src="assets/img/skills/jailer-sovereign.webp" width="82" height="82" alt="">
+          <div><small>Ultimate · Jailer</small><h3>Lord of Shackles</h3><p>The Lord drags enemies to the center of his cage. Slip between the spikes before the gaps close.</p></div>
+          <a class="line-link" href="heroes.html#jailer">Abilities <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="assets/symbols.svg#arrow"/></svg></a>
+        </div>
+        <div class="technique" id="ult-djinn" hidden>
+          <img loading="lazy" src="assets/img/skills/djinn-wrath.webp" width="82" height="82" alt="">
+          <div><small>Ultimate · Djinn</small><h3>Wrath of the Desert</h3><p>A sandstorm blinds your enemies. Three guardians and a swarm of scarabs pour out of the tomb.</p></div>
+          <a class="line-link" href="heroes.html#djinn">Abilities <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="assets/symbols.svg#arrow"/></svg></a>
+        </div>
+        <div class="technique" id="ult-engineer" hidden>
+          <img loading="lazy" src="assets/img/skills/engineer-fleet.webp" width="82" height="82" alt="">
+          <div><small>Ultimate · Engineer</small><h3>Airship Squadron</h3><p>Airships close in with crossfire. Break either magnetic anchor to escape the pull before the last salvo.</p></div>
+          <a class="line-link" href="heroes.html#engineer">Abilities <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="assets/symbols.svg#arrow"/></svg></a>
+        </div>
+        <div class="technique" id="ult-alchemist" hidden>
+          <img loading="lazy" src="assets/img/skills/alchemist-mercury.webp" width="82" height="82" alt="">
+          <div><small>Ultimate · Alchemist</small><h3>Volatile Droplets</h3><p>A wave of mercury rolls back from the walls, leaving pools in its wake. Detonate them to hurt enemies and heal allies.</p></div>
+          <a class="line-link" href="heroes.html#alchemist">Abilities <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="assets/symbols.svg#arrow"/></svg></a>
+        </div>
       </div>
     </div>
   </section>
@@ -189,7 +221,7 @@
       <div class="head">
         <p class="eyebrow">Six peoples · twelve classes</p>
         <h2>Who steps into the arena</h2>
-        <p>Each people brings two classes. The Titans and the Humans enter the arena on the game's release day. More about the world and its heroes on the <a href="lore.html">Lore</a> page.</p>
+        <p>Each people brings two classes. More about the world and its heroes on the <a href="lore.html">Lore</a> page.</p>
       </div>
       <div class="gates">
         <article class="gate">
@@ -240,8 +272,7 @@
             </ul>
           </div>
         </article>
-        <article class="gate upcoming">
-          <span class="release">At release</span>
+        <article class="gate">
           <div class="sky"><img loading="lazy" src="assets/img/backdrop-titan.jpg" alt=""></div>
           <img class="face" loading="lazy" src="assets/img/portrait-titan.png" alt="Portrait of a Titan">
           <div class="text">
@@ -253,8 +284,7 @@
             </ul>
           </div>
         </article>
-        <article class="gate upcoming">
-          <span class="release">At release</span>
+        <article class="gate">
           <div class="sky"><img loading="lazy" src="assets/img/backdrop-colosseum.jpg" alt=""></div>
           <img class="face" loading="lazy" src="assets/img/portrait-human.png" alt="Portrait of a human">
           <div class="text">

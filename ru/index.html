@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#0a0c11">
 <script src="../assets/navigation.js?v=261216a" defer></script>
 <link rel="preload" as="image" href="../assets/img/champions/warrior.webp" fetchpriority="high">
-<link rel="stylesheet" href="../assets/arena.css?v=261216a">
+<link rel="stylesheet" href="../assets/arena.css?v=261222c">
 </head>
 <body class="home">
 
@@ -124,6 +124,18 @@
         <button class="pick" type="button" aria-pressed="false" aria-controls="ult-warlock" data-class="warlock">
           <img src="../assets/img/champions/small/warlock.webp" loading="lazy" decoding="async" alt=""><span>Чернокнижник</span>
         </button>
+        <button class="pick" type="button" aria-pressed="false" aria-controls="ult-jailer" data-class="jailer">
+          <img src="../assets/img/champions/small/jailer.webp" loading="lazy" decoding="async" alt=""><span>Тюремщик</span>
+        </button>
+        <button class="pick" type="button" aria-pressed="false" aria-controls="ult-djinn" data-class="djinn">
+          <img src="../assets/img/champions/small/djinn.webp" loading="lazy" decoding="async" alt=""><span>Джин</span>
+        </button>
+        <button class="pick" type="button" aria-pressed="false" aria-controls="ult-engineer" data-class="engineer">
+          <img src="../assets/img/champions/small/engineer.webp" loading="lazy" decoding="async" alt=""><span>Инженер</span>
+        </button>
+        <button class="pick" type="button" aria-pressed="false" aria-controls="ult-alchemist" data-class="alchemist">
+          <img src="../assets/img/champions/small/alchemist.webp" loading="lazy" decoding="async" alt=""><span>Алхимик</span>
+        </button>
       </div>
       <div class="techniques" aria-live="polite">
         <div class="technique" id="ult-warrior">
@@ -166,6 +178,26 @@
           <div><small>Ульта · Чернокнижник</small><h3>Армагеддон</h3><p>Открываются Врата ада, из них один за другим выходят демоны. Разбей врата.</p></div>
           <a class="line-link" href="heroes.html#warlock">Способности и таланты <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="../assets/symbols.svg#arrow"/></svg></a>
         </div>
+        <div class="technique" id="ult-jailer" hidden>
+          <img loading="lazy" src="../assets/img/skills/jailer-sovereign.webp" width="82" height="82" alt="">
+          <div><small>Ульта · Тюремщик</small><h3>Владыка оков</h3><p>Владыка стягивает врагов к центру клетки. Успей выскочить между пиками, пока проходы открыты.</p></div>
+          <a class="line-link" href="heroes.html#jailer">Способности <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="../assets/symbols.svg#arrow"/></svg></a>
+        </div>
+        <div class="technique" id="ult-djinn" hidden>
+          <img loading="lazy" src="../assets/img/skills/djinn-wrath.webp" width="82" height="82" alt="">
+          <div><small>Ульта · Джин</small><h3>Гнев Пустыни</h3><p>Песчаная буря скрывает арену от врагов. Из гробницы выходят три стража и рой скарабеев.</p></div>
+          <a class="line-link" href="heroes.html#djinn">Способности <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="../assets/symbols.svg#arrow"/></svg></a>
+        </div>
+        <div class="technique" id="ult-engineer" hidden>
+          <img loading="lazy" src="../assets/img/skills/engineer-fleet.webp" width="82" height="82" alt="">
+          <div><small>Ульта · Инженер</small><h3>Воздушная эскадра</h3><p>Дирижабли берут врагов в огневые клещи. Разбей один из магнитных якорей, чтобы избежать стяжки перед последним залпом.</p></div>
+          <a class="line-link" href="heroes.html#engineer">Способности <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="../assets/symbols.svg#arrow"/></svg></a>
+        </div>
+        <div class="technique" id="ult-alchemist" hidden>
+          <img loading="lazy" src="../assets/img/skills/alchemist-mercury.webp" width="82" height="82" alt="">
+          <div><small>Ульта · Алхимик</small><h3>Гремучие капли</h3><p>Волна ртути возвращается от стен и оставляет лужи. Взорви их, чтобы поразить врагов и исцелить союзников.</p></div>
+          <a class="line-link" href="heroes.html#alchemist">Способности <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 48 48"><use href="../assets/symbols.svg#arrow"/></svg></a>
+        </div>
       </div>
     </div>
   </section>
@@ -190,7 +222,7 @@
       <div class="head">
         <p class="eyebrow">Шесть народов · двенадцать классов</p>
         <h2>Кто выходит на арену</h2>
-        <p>Каждый народ приводит два класса. Титаны и Люди выйдут на арену в день релиза игры. Подробнее о мире и героях — на странице <a href="lore.html">Лор</a>.</p>
+        <p>Каждый народ приводит два класса. Подробнее о мире и героях — на странице <a href="lore.html">Лор</a>.</p>
       </div>
       <div class="gates">
         <article class="gate">
@@ -241,8 +273,7 @@
             </ul>
           </div>
         </article>
-        <article class="gate upcoming">
-          <span class="release">В релизе</span>
+        <article class="gate">
           <div class="sky"><img loading="lazy" src="../assets/img/backdrop-titan.jpg" alt=""></div>
           <img class="face" loading="lazy" src="../assets/img/portrait-titan.png" alt="Портрет Титана">
           <div class="text">
@@ -254,8 +285,7 @@
             </ul>
           </div>
         </article>
-        <article class="gate upcoming">
-          <span class="release">В релизе</span>
+        <article class="gate">
           <div class="sky"><img loading="lazy" src="../assets/img/backdrop-colosseum.jpg" alt=""></div>
           <img class="face" loading="lazy" src="../assets/img/portrait-human.png" alt="Портрет человека">
           <div class="text">

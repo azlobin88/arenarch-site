@@ -1,5 +1,5 @@
 /* Ability names and descriptions: Итог.xlsx, Способности, columns G and H. */
-/* Heroes in development: ArenaRaces.h and Arena.ExportTrialSpells (in-game kits). */
+/* Titan and human classes: ArenaRaces.h and Arena.ExportTrialSpells (in-game kits). */
 /* Talents: the in-game catalog in ArenaTalents.h. The Hunter roll follows the current ability. */
 window.ARENARCH_HEROES = [
   {
@@ -2734,13 +2734,13 @@ window.ARENARCH_HEROES = [
       "Титаны",
       "Titans"
     ],
-    "portrait": "champions/class-jailer.webp",
+    "portrait": "champions/jailer.webp",
+    "thumbnail": "champions/small/jailer.webp",
     "color": "#b5babf",
     "bio": [
       "Тюремщик притягивает врагов гарпуном и перекрывает им путь стенами с шипами. Когда с неба опускается клетка Владыки оков, у противников остаются секунды, чтобы вырваться.",
       "The Jailer reels enemies in with a harpoon and cuts off their escape with spiked walls. When the cage of the Lord of Shackles descends, they have seconds to break free."
     ],
-    "upcoming": true,
     "stances": [
       {
         "id": "sentinel",
@@ -3220,13 +3220,13 @@ window.ARENARCH_HEROES = [
       "Титаны",
       "Titans"
     ],
-    "portrait": "champions/class-djinn.webp",
+    "portrait": "champions/djinn.webp",
+    "thumbnail": "champions/small/djinn.webp",
     "color": "#e1ccfb",
     "bio": [
       "Джин поднимает из песка скелетов со щитами. В стойке Фараона он собирает песок в исполинский кулак, а в разгар боя укрывает всю арену бурей.",
       "The Djinn raises shield-bearing skeletons from the sand. In Pharaoh stance, he shapes sand into a giant fist. At the height of battle, he engulfs the arena in a sandstorm."
     ],
-    "upcoming": true,
     "stances": [
       {
         "id": "tomb-guardian",
@@ -3599,13 +3599,13 @@ window.ARENARCH_HEROES = [
       "Люди",
       "Humans"
     ],
-    "portrait": "champions/class-engineer.webp",
+    "portrait": "champions/engineer.webp",
+    "thumbnail": "champions/small/engineer.webp",
     "color": "#e69459",
     "bio": [
       "Инженер расставляет мины и турели, выручает союзников с помощью дрона и направляет залпы дирижаблей туда, куда смотрит.",
       "The Engineer sets mines, deploys turrets and sends a drone to rescue allies. Look toward the enemy to direct the airship barrage."
     ],
-    "upcoming": true,
     "stances": [
       {
         "id": "bastion",
@@ -3742,10 +3742,10 @@ window.ARENARCH_HEROES = [
           {
             "kind": "ultimate",
             "name": "Воздушная эскадра",
-            "text": "В течение 10 с дирижабли каждые 2 с отмечают полосу шириной 4 м в направлении вашего взгляда. Через 1 с залп наносит в полосе 110 урона и отбрасывает врагов в стороны.",
+            "text": "За 10 с эскадра даёт 5 залпов. Каждые 2 с задавайте направление взглядом. Ракеты в полосе шириной 4 м наносят 110 урона и отбрасывают врагов. Во 2-м и 4-м залпах сначала бьют по краям (55 урона) и толкают к центру. Через 1 с ударит флагман. Перед 5-м залпом два якоря стягивают врагов в пределах 5 м от линии между ними. Разбейте один якорь (75 здоровья), чтобы сорвать стяжку.",
             "en": [
               "Airship Squadron",
-              "For 10 seconds, airships mark a 4 m wide strip in the direction you face every 2 seconds. Each volley lands 1 second later, dealing 110 damage and knocking enemies to the sides."
+              "The squadron fires 5 volleys over 10 seconds. Aim by turning every 2 seconds. Rockets deal 110 damage in a 4 m wide strip and knock enemies back. On volleys 2 and 4, the flanks hit first, dealing 55 damage and pushing enemies toward the center. The flagship strikes 1 second later. Before the final volley, two anchors pull in enemies within 5 m of the line between them. Destroy either anchor (75 HP) to stop the pull."
             ],
             "icon": "engineer-fleet",
             "cooldown": 120
@@ -3897,10 +3897,10 @@ window.ARENARCH_HEROES = [
           {
             "kind": "ultimate",
             "name": "Воздушная эскадра",
-            "text": "В течение 10 с дирижабли каждые 2 с отмечают полосу шириной 4 м в направлении вашего взгляда. Через 1 с залп наносит в полосе 110 урона и отбрасывает врагов в стороны.",
+            "text": "За 10 с эскадра даёт 5 залпов. Каждые 2 с задавайте направление взглядом. Ракеты в полосе шириной 4 м наносят 110 урона и отбрасывают врагов. Во 2-м и 4-м залпах сначала бьют по краям (55 урона) и толкают к центру. Через 1 с ударит флагман. Перед 5-м залпом два якоря стягивают врагов в пределах 5 м от линии между ними. Разбейте один якорь (75 здоровья), чтобы сорвать стяжку.",
             "en": [
               "Airship Squadron",
-              "For 10 seconds, airships mark a 4 m wide strip in the direction you face every 2 seconds. Each volley lands 1 second later, dealing 110 damage and knocking enemies to the sides."
+              "The squadron fires 5 volleys over 10 seconds. Aim by turning every 2 seconds. Rockets deal 110 damage in a 4 m wide strip and knock enemies back. On volleys 2 and 4, the flanks hit first, dealing 55 damage and pushing enemies toward the center. The flagship strikes 1 second later. Before the final volley, two anchors pull in enemies within 5 m of the line between them. Destroy either anchor (75 HP) to stop the pull."
             ],
             "icon": "engineer-fleet",
             "cooldown": 120
@@ -4052,10 +4052,10 @@ window.ARENARCH_HEROES = [
           {
             "kind": "ultimate",
             "name": "Воздушная эскадра",
-            "text": "В течение 10 с дирижабли каждые 2 с отмечают полосу шириной 4 м в направлении вашего взгляда. Через 1 с залп наносит в полосе 110 урона и отбрасывает врагов в стороны.",
+            "text": "За 10 с эскадра даёт 5 залпов. Каждые 2 с задавайте направление взглядом. Ракеты в полосе шириной 4 м наносят 110 урона и отбрасывают врагов. Во 2-м и 4-м залпах сначала бьют по краям (55 урона) и толкают к центру. Через 1 с ударит флагман. Перед 5-м залпом два якоря стягивают врагов в пределах 5 м от линии между ними. Разбейте один якорь (75 здоровья), чтобы сорвать стяжку.",
             "en": [
               "Airship Squadron",
-              "For 10 seconds, airships mark a 4 m wide strip in the direction you face every 2 seconds. Each volley lands 1 second later, dealing 110 damage and knocking enemies to the sides."
+              "The squadron fires 5 volleys over 10 seconds. Aim by turning every 2 seconds. Rockets deal 110 damage in a 4 m wide strip and knock enemies back. On volleys 2 and 4, the flanks hit first, dealing 55 damage and pushing enemies toward the center. The flagship strikes 1 second later. Before the final volley, two anchors pull in enemies within 5 m of the line between them. Destroy either anchor (75 HP) to stop the pull."
             ],
             "icon": "engineer-fleet",
             "cooldown": 120
@@ -4085,13 +4085,13 @@ window.ARENARCH_HEROES = [
       "Люди",
       "Humans"
     ],
-    "portrait": "champions/class-alchemist.webp",
+    "portrait": "champions/alchemist.webp",
+    "thumbnail": "champions/small/alchemist.webp",
     "color": "#e199e1",
     "bio": [
       "Алхимик прячет союзников в янтаре и меняет собственное тело зельями. В облике Гомункула он притягивает врагов тройным крюком и заливает землю у их ног кислотой.",
       "The Alchemist shelters allies in amber and reshapes his own body with potions. As a Homunculus, he pulls enemies in with a triple hook and floods the ground beneath them with acid."
     ],
-    "upcoming": true,
     "stances": [
       {
         "id": "homunculus",

@@ -13,43 +13,39 @@
   background:var(--stone) var(--scene,none) center/cover;transition:border-color .25s,box-shadow .3s;
 }
 .hero-card:hover,.hero-card:focus-visible {border-color:var(--accent);box-shadow:0 0 24px color-mix(in srgb,var(--accent),transparent 82%)}
-.hero-card .hero-portrait,.hero-banner:not(.preview) .hero-portrait {
+.hero-card .hero-portrait,.hero-banner .hero-portrait {
   position:absolute;z-index:-1;inset:0;width:100%;height:100%;
   object-fit:cover;object-position:50% 20%;transition:transform .55s;
 }
 .hero-card .hero-portrait[data-hero=warrior] {object-position:79% top}
 .hero-card .hero-portrait[data-hero=mage] {object-position:37% center}
 .hero-card .hero-portrait[data-hero=necromancer] {object-position:99% top}
+.hero-portrait:is([data-hero=jailer],[data-hero=djinn],[data-hero=engineer],[data-hero=alchemist]) {object-position:center top}
+@media(min-width:651px) {
+  .hero-banner .hero-portrait:is([data-hero=jailer],[data-hero=djinn],[data-hero=engineer],[data-hero=alchemist]) {width:min(53%,940px)}
+}
 .hero-card:hover .hero-portrait {transform:scale(1.05)}
 .hero-card-title {width:100%;padding:26% 7% 7%;background:linear-gradient(transparent,#070911d6 60%,#08090d);display:grid;gap:4px}
 .hero-card-title span {font-size:.67rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--accent)}
 .hero-card-title strong {color:#fff7e7;font:700 clamp(1.35rem,2.1vw,2.15rem)/1.08 var(--display)}
-.directory-roster h2 {font-size:var(--step-2);margin:2.4rem 0 1.25rem}
-.hero-upcoming .hero-card {aspect-ratio:1.1}
-.hero-upcoming .hero-portrait {object-position:center 40%}
-.hero-upcoming .hero-card-title {padding-top:18%;background:linear-gradient(transparent,#070911dc 67%,#08090d)}
-.hero-status,.ability-cooldown {display:inline-block;color:var(--parchment);font:500 .77rem/1.35 var(--body);letter-spacing:.025em;text-transform:none;white-space:nowrap}
-.hero-status {padding:.27em .72em;margin-left:1rem;background:#0d101ace;border:1px solid #977749;border-radius:3px;vertical-align:middle}
+.ability-cooldown {display:inline-block;color:var(--parchment);font:500 .77rem/1.35 var(--body);letter-spacing:.025em;text-transform:none;white-space:nowrap}
 .ability-cooldown::before {content:"·";margin-inline:.65em;color:var(--accent)}
-.preview .hero-portrait {box-shadow:0 0 0 5px #090b12,0 0 0 6px #826034,0 12px 52px #000b}
-.preview .hero-banner-copy .eyebrow {display:flex;flex-wrap:wrap;align-items:center;row-gap:6px}
 
 .hero-banner {position:relative;isolation:isolate;border-bottom:1px solid var(--seam);background:linear-gradient(90deg,var(--night),#10131dc9),var(--scene,none) center/cover}
-.hero-banner:not(.preview) .hero-portrait {width:57%;margin-left:auto;mask-image:linear-gradient(90deg,transparent 0%,black 42%)}
-.hero-banner:not(.preview) [data-hero=warrior] {width:77%;object-position:72% 15%}
-.hero-banner:not(.preview) [data-hero=mage] {mask-image:linear-gradient(90deg,transparent 0%,black 28%);object-position:center 40%}
-.hero-banner:not(.preview) [data-hero=predator] {object-position:center 6%}
+.hero-banner .hero-portrait {width:57%;margin-left:auto;mask-image:linear-gradient(90deg,transparent 0%,black 42%)}
+.hero-banner [data-hero=warrior] {width:77%;object-position:72% 15%}
+.hero-banner [data-hero=mage] {mask-image:linear-gradient(90deg,transparent 0%,black 28%);object-position:center 40%}
+.hero-banner [data-hero=predator] {object-position:center 6%}
 @media(min-width:651px) {
-  .hero-banner:not(.preview) [data-hero=predator] {width:min(53%,980px)}
+  .hero-banner [data-hero=predator] {width:min(53%,980px)}
 }
-.hero-banner:not(.preview) [data-hero=necromancer] {object-position:center 12%;width:67%}
-.hero-banner:not(.preview)::after {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#090b10ab 35%,transparent 66%),linear-gradient(0deg,#0b0d12aa,transparent 46%)}
+.hero-banner [data-hero=necromancer] {object-position:center 12%;width:67%}
+.hero-banner::after {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#090b10ab 35%,transparent 66%),linear-gradient(0deg,#0b0d12aa,transparent 46%)}
 .hero-banner-inner {display:flex;justify-content:space-between;align-items:center;min-height:clamp(345px,31vw,540px);padding-block:36px}
 .hero-banner-copy {display:grid;justify-items:start;gap:14px;width:min(51%,620px);text-shadow:0 1px 6px #000b}
 .hero-banner-copy h1 {color:#fff0d4;font-size:clamp(2.4rem,5.1vw,5.3rem)}
 .hero-banner-copy .eyebrow {color:var(--accent)}
 .hero-banner-copy p:last-child {max-width:48ch;color:#efe9dd}
-.preview .hero-portrait {width:clamp(100px,21vw,288px);object-fit:cover;border:1px solid #856540;border-radius:50%;margin-right:12%}
 .hero-back {margin-bottom:16px;text-decoration:none;font:700 .76rem/1.35 var(--body);text-transform:uppercase;letter-spacing:.12em}
 .hero-loadout {padding-block:40px 80px}
 .hero-loadout h2 {font-size:clamp(1.78rem,2.7vw,2.55rem);margin-bottom:20px}
@@ -107,17 +103,15 @@
   .hero-card {aspect-ratio:.79}
   .hero-card-title strong {font-size:clamp(1rem,4.52vw,1.75rem)}
   .hero-card-title span {font-size:.56rem}
-  .hero-upcoming .hero-card {aspect-ratio:1}
-  .hero-banner:not(.preview) .hero-portrait {width:100%;height:clamp(300px,80vw,400px);mask-image:linear-gradient(black 43%,transparent 98%)}
-  .hero-banner:not(.preview) [data-hero=warrior] {object-position:82% top}
-  .hero-banner:not(.preview) [data-hero=necromancer] {object-position:99% 12%}
-  .hero-banner:not(.preview)::after {background:linear-gradient(180deg,#080911aa,transparent 18%,transparent 42%,#0b0d12e8 82%)}
+  .hero-banner .hero-portrait {width:100%;height:clamp(300px,80vw,400px);mask-image:linear-gradient(black 43%,transparent 98%)}
+  .hero-banner [data-hero=warrior] {object-position:82% top}
+  .hero-banner [data-hero=necromancer] {object-position:99% 12%}
+  .hero-banner::after {background:linear-gradient(180deg,#080911aa,transparent 18%,transparent 42%,#0b0d12e8 82%)}
   .hero-banner-inner {position:relative;padding-block:clamp(210px,57vw,300px) 26px}
   .hero-banner-copy {gap:8px;width:100%}
   .hero-banner-copy h1 {font-size:clamp(2.18rem,8.5vw,3rem)}
   .hero-banner-copy p:last-child {font-size:.92rem}
   .hero-back {position:absolute;top:18px;left:0;padding:9px 12px;border:1px solid #b88d55aa;background:#0b0d12af;font-size:.64rem}
-  .preview .hero-portrait {position:absolute;top:61px;right:calc(50% - 60px);width:120px;margin:0}
   .stance-list {gap:6px;margin-bottom:30px}
   .stance-link {padding:8px 5px;text-align:center;align-content:start;gap:5px}
   .stance-link strong {font-size:clamp(.97rem,3.7vw,1.2rem);overflow-wrap:anywhere}
@@ -129,7 +123,6 @@
   .ability-detail .eyebrow {font-size:.62rem}
   .ability-cooldown {display:block;margin-top:3px}
   .ability-cooldown::before {content:none}
-  .hero-banner.preview .hero-banner-inner {padding-top:202px}
   .ability-detail h3 {font-size:1.55rem}
   .ability-choice {font-size:.76rem;gap:4px 8px;grid-template-columns:minmax(0,1fr);align-content:start}
   .ability-choice small {font-size:.65rem}

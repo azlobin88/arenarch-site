@@ -109,9 +109,9 @@ body:has(.cinema[open]) {overflow:hidden}
 .line-link {gap:12px;text-decoration:none;color:var(--gold);width:fit-content}
 .line-link .i {width:27px;height:24px;transition:transform .24s}
 .line-link:hover .i {transform:translateX(5px)}
-.picks {display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(6px,.78vw,15px)}
-.pick {position:relative;overflow:hidden;padding:0;aspect-ratio:.6;border:1px solid #625344;background:#0b0d12;transition:transform .3s,border-color .3s;isolation:isolate}
-.pick img,.pick::after {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:-1}
+.picks {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,.78vw,15px)}
+.pick {position:relative;overflow:hidden;padding:0;aspect-ratio:1;border:1px solid #625344;background:#0b0d12;transition:transform .3s,border-color .3s;isolation:isolate}
+.pick img,.pick::after {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:-1}
 .pick img {transition:transform .45s,filter .35s;filter:brightness(.82) saturate(.8)}
 .pick[data-class=warrior] img {object-position:76% 10%}
 .pick[data-class=mage] img {object-position:39% 20%}
@@ -125,7 +125,7 @@ body:has(.cinema[open]) {overflow:hidden}
 .technique {margin-top:24px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(16px,2.1vw,36px);padding:26px 3.2%;border-block:1px solid #6c5135;background:linear-gradient(110deg,#35261c66,#101117bd);animation:reveal .35s ease-out}
 .technique img {border:1px solid #ffc476;outline:1px solid #896339;outline-offset:3px;box-shadow:0 6px 12px #08080b}
 .technique h3 {margin:.28em 0}
-.technique small,.release,.steam {color:var(--gold);font-size:.68rem;text-transform:uppercase;letter-spacing:.18em;font-weight:700}
+.technique small,.steam {color:var(--gold);font-size:.68rem;text-transform:uppercase;letter-spacing:.18em;font-weight:700}
 .technique p,.features p,.gate p {font-size:.93rem;color:var(--dust)}
 .technique .line-link {margin-left:20px}
 @keyframes reveal {from {opacity:0;transform:translateY(6px)}}
@@ -159,7 +159,6 @@ body:has(.cinema[open]) {overflow:hidden}
 .classes a::before {content:"";position:absolute;inset:0}
 .classes a:hover {color:white}
 .classes span {display:block;font-size:.81rem;line-height:1.55;color:var(--dust)}
-.release {position:absolute;top:14px;left:0;padding:6px 12px 6px 16px;background:#0d0e13ed}
 .promise {padding-top:12px}
 .promise .head {max-width:830px}
 .promise .features {text-align:center}

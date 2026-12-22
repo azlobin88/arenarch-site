@@ -32,15 +32,18 @@
     link.style.setProperty("--accent", hero.color);
     const picture = portrait(hero);
     picture.loading = "lazy";
+    if (hero.thumbnail) {
+      picture.sizes = "(max-width: 980px) 45vw, min(22vw, 326px)";
+      picture.srcset = img + hero.thumbnail + " 448w, " + picture.src + " 1122w";
+    }
     const title = element("div", "hero-card-title");
     title.append(element("span", "", local(hero.race)), element("strong", "", local(hero.name)));
     link.append(picture, title);
     return link;
   }
 
-  for (const hero of heroes) {
-    document.getElementById(hero.upcoming ? "hero-upcoming" : "hero-roster").append(card(hero));
-  }
+  const roster = document.getElementById("hero-roster");
+  for (const hero of heroes) roster.append(card(hero));
 
   const kinds = {
     ability: ["Способность", "Ability"], ultimate: ["Ульта", "Ultimate"],
@@ -144,7 +147,7 @@
   }
 
   function profileHeader(hero) {
-    const banner = element("div", hero.upcoming ? "hero-banner preview" : "hero-banner");
+    const banner = element("div", "hero-banner");
     if (hero.backdrop) banner.style.setProperty("--scene", 'url("' + img + "backdrop-" + hero.backdrop + '.jpg")');
     const frame = element("div", "wrap hero-banner-inner");
     const info = element("div", "hero-banner-copy");
@@ -153,7 +156,6 @@
     const heading = element("h1", "", local(hero.name));
     heading.tabIndex = -1;
     const race = element("p", "eyebrow", local(hero.race));
-    if (hero.upcoming) race.append(element("span", "hero-status", t("В разработке", "In development")));
     info.append(back, race, heading, element("p", "", local(hero.bio)));
     frame.append(info, portrait(hero));
     banner.append(frame);
